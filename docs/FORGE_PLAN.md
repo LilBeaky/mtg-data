@@ -239,6 +239,13 @@ On by default at every pilot seat (FISHPOND.md "The pilot" has the user-facing d
     card-advantage definition (memory: fishpond-data-roadmap);
   - watch-list triage (below): cheap to reproduce, sometimes a systemic bug.
 
+- **Sanar Polymorph (not simulated yet; the user, 2026-11-04, on hold 2026-12-04: needs simulator work first):** Forge's AI
+  never casts Reality Scramble (0 casts in a 12-game probe, held 9 turns with mana idle): it reads Battlefield->Library on an own
+  permanent as removal with no good target. Wild Idea also fetches Season of Weaving or Thud over Scramble despite the `# key:`
+  bonus. Polymorph is AI-flagged. A pilot patch (cast Scramble/Polymorph on Sanar, a Treasure or the lone creature when the deck
+  holds exactly one card of that type) plus a puzzle would be needed; dummies have no creatures, so goad needs real pods. No `.dck`
+  is saved until then.
+
 ## Watch list (seen once, not filed)
 
 - Firebreathing stops short: Shivan Dragon with 14 Mountains against 18 life pumped 11 times (16 damage) and kept 3 mana (puzzle `pump_not_loop_firebreathing`, stock Forge and patched alike): PumpAi's stopping rule.
