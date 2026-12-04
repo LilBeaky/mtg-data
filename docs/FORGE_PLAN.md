@@ -25,17 +25,22 @@ item is done, move its numbers into the commit and FORGE_ISSUES and delete it he
 - **Claude's background tasks die at 2 hours.** Split batches into resumable chunks under that (`run --resume` finishes a cut-off pod), or hand the user the command for long studies (the user's preference as runs grow).
 - **Seeds replay exactly.** One game replays alone from one line of a run's `logs/plan_*.tsv` with ForgeRunner (the command line is in `runner.execute`; `fishpond replay POD GAME` does it for a study pod); the game log is printed only when the game ends. Profile with `-XX:StartFlightRecording=...,settings=profile` and dump mid-turn with `jcmd <pid> JFR.dump`; add `-XX:FlightRecorderOptions:stackdepth=2048` and read it with `jfr print --stack-depth 2048` (the defaults, 64 and 5 frames, hide which caller is slow). Time an A/B as a pair run side by side: load alone changes a big game's time 1.5-2x, and past about 6 busy JVMs a 90 s decision can cross the 120 s AI limit and change the game. A patch that changes play makes games diverge from older runs on the same seed: compare distributions, not paired games, across it.
 - **Writing a patch:** `~/forge-cache/forge-src-2.0.15` is CRLF and doesn't match the tag; fetch the files with `forge.FORGE_SRC_URL` into a scratch git repo, apply 01..NN, edit, `git diff` > the next patch; procedure and table in FORGE_ISSUES "Patches". To see a debug println, call `fishpond.puzzles.run_one(path)` and grep its lines. Before a Forge perf or crash patch from scratch, check Manabrew's fork (github.com/witchesofthehill/forge, branch `manabrew`) for new commits.
-- **Before pushing:** `python -m fishpond check` (the checks the branch's changes need; FISHPOND.md "Before a push"), and the full suite (`fishpond check --full`: 362 puzzles, 357 pass, 5 known gaps on patches 01-126) before a long study. Stage only your own files, fetch/rebase, never force. Write findings into this doc as soon as they're known.
+- **Before pushing:** `python -m fishpond check` (the checks the branch's changes need; FISHPOND.md "Before a push"), and the full suite (`fishpond check --full`: 379 puzzles, 374 pass, 5 known gaps on patches 01-129) before a long study. Stage only your own files, fetch/rebase, never force. Write findings into this doc as soon as they're known.
 - `--sim hybrid` prints hundreds of "AI failed to play" lines a game (lookahead test-casts unaffordable spells): noise, not a stuck card.
 - **Why did the AI not cast X?** Replay the game with a debug copy of one class first on the classpath: copy the file from the scratch source tree (or `forge-src-2.0.15` if no patch touches it), add a println, `javac -cp <patched classes>;<forge jar>` into a folder, prepend that folder to `-cp`. Nothing in the repo changes. `AiController.canPlayAndPayFor` printing its `AiPlayDecision` per spell and `OnePlaySafetyChecker.isAcceptable` printing scores is the usual start.
 - **After a study:** `fishpond pilot STUDY_DIR` (the pilot-failure table, per 100 seat-games; `--vs OLD_DIR` for before/after), `fishpond lines` (win lines), `fishpond held` (dead cards), and the study's `index.html` for reading games.
 
 ## Where things stand (2026-10-30)
 
-- **Build:** Forge 2.0.15 + patches 01-126 (crash fixes, speed, determinism, and the pilot), 93 card overrides, 362 puzzles. The pilot, at every
+- **Build:** Forge 2.0.15 + patches 01-129 (crash fixes, speed, determinism, and the pilot), 93 card overrides, 379 puzzles. The pilot, at every
   pilot seat: the tutor policy (`policy.py`, `PilotPolicy.java`), the turn plan (patch 64 on, with the commander in the plan,
   patch 112), the threat model (counters, removal, wipes and holding mana, `ThreatModel.java`), mulligans by hand score, loop
   shortcuts and jumps, library reserves. Each patch's why and evidence is its FORGE_ISSUES row.
+- **Ported 2026-12-04:** patches 127 (tapped lands on spare turns, tutors in play, one target per blink, dead enter
+  triggers, the life line, bounce lands never alone), 128 (the decking guard counts reveals, searched-in entries and the
+  round ahead: Baral decked in 15 of 50) and 129 (Jace and Laboratory Maniac are closers near the library's end), written
+  2026-10-27/31 as 107, 124 and 125 on branches that were never merged. Their puzzles pass; every study below predates
+  them (and 124-126), so the next baseline is the first read of all three together.
 - **Last measured at scale:** `pilot_20261028c` (01-116; the round-robin's 20 pods x 18 games, 360 games, 356 natural, 0 AI
   timeouts, 0 lookahead fallbacks). Against the same pods and seeds on 01-111, per 100 seat-games: commander affordable and left
   out of the plan 19.0 (39.0), engines available and not played 1.5 (3.9), decked itself 0.8 (1.2), killed itself 0.5 (0.9),
