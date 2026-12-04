@@ -1,4 +1,5 @@
 # name: Ians Gargos Hydras
+# bracket: 3
 Commander
 1 Gargos, Vicious Watcher
 
