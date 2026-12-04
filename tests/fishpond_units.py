@@ -351,6 +351,31 @@ check("swaptest drawn estimator: 95% intervals cover the planted truth 92-98% of
 check("swaptest drawn estimator: a +1 card drawn early in 6% of 600 games survives Holm in 80%+ of runs", _found >= 48, True)
 check("swaptest holm: smallest p first, stops at the first failure", _st.holm({"x": 0.001, "y": 0.03, "z": 0.04}), {"x"})
 
+# publish: a run goes to the deck's baseline artifact only at the standard settings against real decks
+from fishpond import publish as _pb
+def _pubrun(meta_over=None, kinds=("opponent",) * 3, build=None):
+    d = _tf.mkdtemp()
+    m = {"deck": "decks/Ians_Zur_Wizardcycling.txt", "complete": True, "hero_ai": "Default", "opp_ai": ["Default"] * 3,
+         "sim": "hybrid", "opp_sim": "hybrid", "engine": "harness", "pilot": True, "pilot_seats": "all", "variants": [], "jvm": ""}
+    m.update(meta_over or {})
+    _js.dump(m, open(os.path.join(d, "meta.json"), "w"))
+    pod = [{"seat": i + 2, "deck": "Heliod, Sun-Crowned" if k == "opponent" else "Isamaru", "kind": k} for i, k in enumerate(kinds)]
+    with open(os.path.join(d, "games.jsonl"), "w") as fh:
+        for res in ("win", "loss", "loss"):
+            fh.write(_js.dumps({"result": res, "pod": pod, "build": build}) + "\n")
+    return d
+check("publish: standard run against real decks is the baseline", _pb.classify(_pubrun())[0], "baseline")
+check("publish: --lab forces lab", _pb.classify(_pubrun(), True)[0], "lab")
+check("publish: a variant run is lab", _pb.classify(_pubrun({"variants": ["Swap|Ponder=>Preordain"]}))[2], ["variants: Swap"])
+check("publish: dummy seats are lab", _pb.classify(_pubrun(kinds=("opponent", "dummy", "dummy")))[2], ["dummy seats"])
+check("publish: other lookahead, pilot off, JVM switches are lab",
+      [_pb.classify(_pubrun(o))[0] for o in ({"sim": "full"}, {"pilot": False}, {"jvm": "-Dfishpond.turnPlan=false"})], ["lab"] * 3)
+_row = _pb.summary(_pubrun(), "baseline", [])
+check("publish: the run's row counts its record", (_row["games"], _row["builds"]["base"]), (3, {"won": 1, "lost": 2, "draw": 0}))
+check("publish: the history marks a changed list", "list changed" in _pb.history_html(
+    {"runs": [dict(_row, run="old", deck_sha="00000000")]}, "baseline", _row, None), True)
+check("publish: wilson interval for 0 of 5", tuple(round(x, 2) for x in _pb._wilson(0, 5)), (0.0, 0.43))
+
 for f in fails: print("FAIL", f)
 print(f"units: {'all ' if not fails else ''}{count - len(fails)} of {count} passed" if fails else f"units: all {count} passed")
 sys.exit(1 if fails else 0)

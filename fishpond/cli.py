@@ -24,6 +24,8 @@
   python3 -m fishpond replay POD_DIR GAME          replay one game with its worker's exact switches; says whether it matches
   python3 -m fishpond check [--full] [--dry-run]    the checks a change needs before a push (by the files changed)
   python3 -m fishpond page RUN_DIR [RUN_DIR...]    the game page (every run writes it: RUN_DIR/games.html); a study dir: one per pod
+  python3 -m fishpond publish RUN_DIR [--lab]      the game page as the deck's baseline or lab artifact; --record after publishing,
+                                                    --list for every deck's artifacts (fishpond/publish.py)
   python3 -m fishpond flags [--smoke] [--unflag]   cards Forge's AI won't cast (AI:RemoveDeck:All) across the repo's decks, with
                                                     their status; --smoke writes+runs a smoke puzzle for each untested one,
                                                     --unflag writes an override (fishpond/forge_card_overrides/) for each that passes
@@ -273,7 +275,7 @@ def prepare_run(args):
             "variants": args.variant, "opp": _opp_specs(args), "fixed_pod": args.fixed_pod, "run_dir": _rel(run_dir),
             "commander_opt": args.commander, "complete": False, "pilot": forge.pilot_on(),
             "pilot_patches": [os.path.basename(f) for f in forge.patch_files() if "-pilot-" in f], "overrides": len(forge.override_files()),
-            "pilot_seats": args.pilot_seats}
+            "pilot_seats": args.pilot_seats, "jvm": os.environ.get("FISHPOND_JVM", "").strip()}
     runner.save(run_dir, meta, [])                  # written first: a cut-off run can be reported on and resumed
     return {"args": args, "hero": hero, "builds": builds, "pods": pods, "opp_ai": opp_ai, "engine": engine, "jobs": jobs,
             "run_dir": run_dir, "meta": meta}
@@ -434,6 +436,10 @@ def cmd_report(args):
     if args.reparse: reparse(args.run, meta, records, builds)
     _report(meta, records, builds, args.json, args.run)
 
+def cmd_publish(args):
+    from . import publish
+    publish.main(args)
+
 def cmd_show(args):
     meta, records = runner.load_run(args.run)
     recs = [r for r in records if r["build"] == (args.build or "base")]
@@ -462,7 +468,7 @@ def main(argv=None):
     ap = parser()
     args = ap.parse_args(argv)
     if not args.cmd: ap.print_help(); return
-    {"setup": cmd_setup, "deck": cmd_deck, "save": cmd_save, "run": cmd_run, "report": cmd_report, "show": cmd_show, "puzzles": cmd_puzzles, "flags": cmd_flags, "compare": cmd_compare, "held": cmd_held, "lines": cmd_lines, "study": cmd_study, "replay": cmd_replay, "sequencing": cmd_sequencing, "pilot": cmd_pilot, "page": cmd_page, "check": cmd_check, "swaptest": cmd_swaptest}[args.cmd](args)
+    {"setup": cmd_setup, "deck": cmd_deck, "save": cmd_save, "run": cmd_run, "report": cmd_report, "show": cmd_show, "puzzles": cmd_puzzles, "flags": cmd_flags, "compare": cmd_compare, "held": cmd_held, "lines": cmd_lines, "study": cmd_study, "replay": cmd_replay, "sequencing": cmd_sequencing, "pilot": cmd_pilot, "page": cmd_page, "check": cmd_check, "swaptest": cmd_swaptest, "publish": cmd_publish}[args.cmd](args)
 
 def parser():
     ap = argparse.ArgumentParser(prog="python3 -m fishpond", description="Fishpond: Commander decks played on Forge (docs/FISHPOND.md)",
@@ -511,6 +517,10 @@ def parser():
     sw.add_argument("--seed", type=int, default=1); sw.add_argument("--cap", type=int, default=20); sw.add_argument("--jobs", type=int, default=0)
     sw.add_argument("--sim", choices=runner.SIM_MODES, default="hybrid"); sw.add_argument("--timeout", type=int, default=1800)
     sw.add_argument("--quiet", action="store_true")
+    pb = sub.add_parser("publish", help="the game page as the deck's baseline or lab artifact (docs/FISHPOND.md 'Publishing')")
+    pb.add_argument("run", nargs="?"); pb.add_argument("--lab", action="store_true", help="publish to the lab artifact whatever the run")
+    pb.add_argument("--record", action="store_true"); pb.add_argument("--slug"); pb.add_argument("--version"); pb.add_argument("--url")
+    pb.add_argument("--list", action="store_true")
     w = sub.add_parser("show"); w.add_argument("run"); w.add_argument("game", type=int); w.add_argument("--build")
     w.add_argument("--log", action="store_true"); w.add_argument("--phases", action="store_true")
     return ap

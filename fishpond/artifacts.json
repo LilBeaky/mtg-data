@@ -1,0 +1,36 @@
+{
+ "decks": {
+  "Ians_Gargos_Hydras": {
+   "name": "Ians Gargos Hydras",
+   "runs": [
+    {
+     "run": "data/fishpond/20261204-142502-Gargos",
+     "kind": "baseline",
+     "date": "2026-12-04",
+     "repo": "4f3851c",
+     "why": "",
+     "games": 5,
+     "builds": {
+      "base": {
+       "won": 0,
+       "lost": 5,
+       "draw": 0
+      }
+     },
+     "pod": "Baral, Chulane, Heliod, Klauth, Witherbloom, Zhulodok, Zur the Enchanter",
+     "deck_sha": "943c3348",
+     "seed": 1,
+     "forge": "2.0.15",
+     "patches": 126,
+     "version": "1796395377-46be"
+    }
+   ],
+   "baseline": {
+    "slug": "1c7124a3-2cec-43ff-86e4-13b021123777",
+    "url": "https://claude.ai/artifact/4Whpi8zesvfaFRHwrZAZ2v",
+    "title": "Fishpond: Ians Gargos Hydras"
+   }
+  }
+ },
+ "studies": []
+}

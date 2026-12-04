@@ -20,6 +20,7 @@ python3 -m fishpond pilot RUN_DIR... [--vs OLD_DIR...] [--examples N] [--json]  
 python3 -m fishpond sequencing RUN_DIR...             # per deck against the user's yardstick: win turn, commander turn, early mana
 python3 -m fishpond replay POD_DIR GAME [--out LOG]    # one game again with its worker's exact switches: identical or where it differs
 python3 -m fishpond page RUN_DIR [RUN_DIR...]          # the game page (every run writes RUN_DIR/games.html); a study dir: one per pod
+python3 -m fishpond publish RUN_DIR [--lab]             # the page as the deck's baseline or lab artifact (see Publishing); --record, --list
 python3 -m fishpond study PODS --out DIR [--games 5] [--seed S] [--lanes 2] [--jobs 5] [--max-minutes M]   # a pod study, resumable
 python3 -m fishpond study --report DIR                 # its per-deck report
 python3 -m fishpond swaptest SPEC --out DIR [--games 1500] [--fixed 100]   # swap-list tester, stage 1: random builds from a cut
@@ -121,6 +122,33 @@ stays small (about 35 KB a game) and the index carries only summaries (about 3 K
 of a few MB and its pod pages. Links into a game page: `POD/games.html#game-N` (a game) and `#deck-NAME` (a deck view). A
 study from before the end-of-turn boards gets life, mana and the commander from the threat log at each main 1, and no creature
 or power columns.
+
+## Publishing (every run, unasked)
+
+After every `run`, `study` and `swaptest`, publish its page as an artifact and give the user the link, without being asked (the
+user, 2026-12-04: one artifact per deck, republished each run, "it makes stat-tracking these decks easier"; variant tests must
+not overwrite the baseline). Each deck has two stable artifacts, republished in place; the artifact's version history keeps
+every earlier run:
+
+- **baseline**, "Fishpond: <deck name>": the saved list as it is, standard settings (Default AI, hybrid lookahead for every
+  seat, the pilot on for every seat, no `FISHPOND_JVM` switches, no `--commander`, the harness engine) and real decks in every
+  opponent seat. This is the deck's record.
+- **lab**, "Fishpond lab: <deck name>": everything else: `--variant`, swap tests, other AI profiles or lookahead, the pilot off
+  or on one seat, JVM switches, a commander override, the cli engine, dummy seats. `--lab` sends a run there whatever it is
+  (a one-off pod, or a pilot fix being checked before it lands). The page says why it is a lab run.
+- A study (several decks) gets a new artifact each time, its `index.html` and every pod's `games.html` together.
+
+The steps (a hook can't do this: it can't call the artifact tools):
+1. `python3 -m fishpond publish RUN_DIR` writes `RUN_DIR/publish/index.html` (the page with the deck's run history above the
+   games: date, games, record, win rate with its interval, opponents, notes, the list's hash and the repo's commit; a changed
+   list is marked) and prints the plan: kind, title, files and the deck's artifact slug, or none for a first publish.
+2. Publish those files with the artifact tool. With a slug: read the artifact first for its live version and read mode, then
+   republish with `slug`, `base_version` (and `shared_live` when it is shared). Without one: a new artifact with the plan's
+   title and icon `chart`. A client without the publish-from-files tool sends `publish/index.html` as the page's content.
+3. `python3 -m fishpond publish RUN_DIR --record --slug S --version V --url U` with the publish result, then commit and push
+   `fishpond/artifacts.json` (the registry: each deck's two artifacts and a row per published run). `publish --list` prints it.
+
+Only finished runs are published (a partial run: `run --resume` first). Publish the run you report on, once.
 
 ## Reading the report
 
