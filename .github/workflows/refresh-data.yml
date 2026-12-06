@@ -178,6 +178,17 @@ jobs:
           echo "date=${date}" >> "$GITHUB_OUTPUT"
           echo "Rules: ${have:-none} -> ${date}"
 
+      - name: New-card watch for set reviews (non-fatal)
+        # Every first printing released in the last 150 days or still in previews,
+        # per set, into data/new_cards.json (scripts/setreview.py, docs/SETREVIEW.md).
+        # A failure keeps yesterday's file; mtg.py warns locally if the watch goes
+        # more than 3 days without running, so a set drop can't slip by silently.
+        run: |
+          set -uo pipefail
+          if ! python3 scripts/setreview.py check --summary /tmp/newcards.txt; then
+            echo "::warning::New-card watch failed; keeping existing data/new_cards.json."
+          fi
+
       - name: Update data/ files
         run: |
           set -euo pipefail
@@ -230,7 +241,9 @@ jobs:
             echo "No changes - nothing to commit."
             exit 0
           fi
-          git commit -q -m "Automated data refresh: $(date -u +%Y-%m-%d)"
+          msg="Automated data refresh: $(date -u +%Y-%m-%d)"
+          if [ -s /tmp/newcards.txt ]; then msg="${msg} ($(cat /tmp/newcards.txt))"; fi
+          git commit -q -m "$msg"
           # Someone may have pushed during the run; rebase onto it and retry.
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q && exit 0

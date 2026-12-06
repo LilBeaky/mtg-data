@@ -26,6 +26,7 @@ Re-clone every session (sandbox resets). Use git, not the GitHub API, for readin
 | Goldfish parser coverage / regression diff | `goldfish_coverage.py` (`docs/GOLDFISH_ROADMAP.md`) |
 | EDHREC comparison | `edhrec_diff.py` (§9); audit runs it if a snapshot exists |
 | One card: who plays it, combos, strategies, build-arounds (not part of audits) | `explorer.py "Card"` (`docs/EXPLORER.md`) |
+| New set / new cards: what matters to each paper deck (`! set review pending`) | `setreview.py` (`docs/SETREVIEW.md`) |
 | Data refresh | automatic (§12); `trim.py` is the manual fallback |
 
 Custom queries only when no tool answers; respect §7. Suggest folding useful ones into a tool.
@@ -173,7 +174,7 @@ echo "https://github.com/LilBeaky/mtg-data/commit/$(git rev-parse HEAD)"; rm -f 
 
 ## 12. Data refresh
 
-`.github/workflows/refresh-data.yml` runs twice daily (~22:23 UTC after Scryfall's export, ~10:47 UTC backup) and refreshes cards, prices, rulings, oracle tags, Spellbook combos, and the Comprehensive Rules (scraped from magic.wizards.com/en/rules; only replaced when WotC posts a newer date). Manual run: Actions → Refresh MTG data → Run workflow, or dispatch via API. A Scryfall failure commits nothing (previous data stays); a Spellbook or rules failure only skips that file (check the run's warnings).
+`.github/workflows/refresh-data.yml` runs twice daily (~22:23 UTC after Scryfall's export, ~10:47 UTC backup) and refreshes cards, prices, rulings, oracle tags, Spellbook combos, and the Comprehensive Rules (scraped from magic.wizards.com/en/rules; only replaced when WotC posts a newer date). Manual run: Actions → Refresh MTG data → Run workflow, or dispatch via API. A Scryfall failure commits nothing (previous data stays); a Spellbook or rules failure only skips that file (check the run's warnings). It also runs the new-card watch (`setreview.py check` → `data/new_cards.json`, `docs/SETREVIEW.md`); a failure there keeps the previous file, and mtg.py warns after 3 days without a check.
 
 A second workflow, `smoke-test.yml`, runs `tests/smoke.py` after every refresh and on every push touching scripts/tests/snapshots/aliases/overrides, and records the result in `tests/smoke_status.json`.
 

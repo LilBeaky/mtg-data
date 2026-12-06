@@ -19,6 +19,7 @@ holds its full log).
 | `FORGE_ISSUES.md` | Forge bugs met by Fishpond, the patches and card overrides that fix them, and how to bump Forge. |
 | `STATS_MATH.md` | `stats_math.py` functions and conventions. |
 | `EXPLORER.md` | `explorer.py`: one card's EDHREC context. |
+| `SETREVIEW.md` | `setreview.py`: the daily new-card watch and per-deck set-review packets, one review session per paper deck. |
 | `GOLDFISH.md` | `goldfish.py` (frozen legacy, still working and in smoke). |
 
 ## Active plan
@@ -39,6 +40,7 @@ gauntlet growth).
 
 | Doc | State |
 |---|---|
+| `FABLE_ROADMAP.md` | Drafted 2026-11-09, not started: ranks `FORGE_PLAN.md` work by what a stronger model adds. Check it against what has landed since before using it. |
 | `LANDBASE_TEMPO_PLAN.md` | Steps 1-2 covered by `manasim.py`; step 3's logging exists (`#FP-SEQ`); the comparison and a few landbase.py metrics are left. |
 | `FIDELITY_PLAN.md` | Paused since 2026-10-10: how much of each deck the goldfish-based tools play; `scripts/fidelity.py` and the fidelity lines are live. |
 

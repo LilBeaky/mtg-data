@@ -1,0 +1,20 @@
+[
+ {"name": "Test Wayfinder", "mana_cost": "{1}{W}", "type_line": "Sorcery", "oracle_text": "Search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+  "color_identity": ["W"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "normal"},
+ {"name": "Test Sanctum", "mana_cost": "", "type_line": "Land", "oracle_text": "{T}: Add {C}.\n{2}, {T}: Scry 1.",
+  "color_identity": [], "produced_mana": ["C"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "uncommon", "layout": "normal"},
+ {"name": "Test Archivist", "mana_cost": "{1}{U}", "type_line": "Creature — Human Advisor", "oracle_text": "Whenever you cast an enchantment spell, scry 1.", "power": "1", "toughness": "2",
+  "color_identity": ["U"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "rare", "layout": "normal"},
+ {"name": "Test Firebolt", "mana_cost": "{R}", "type_line": "Instant", "oracle_text": "Test Firebolt deals 2 damage to any target.",
+  "color_identity": ["R"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "normal"},
+ {"name": "Test Banned Thing", "mana_cost": "{0}", "type_line": "Artifact", "oracle_text": "{T}: Add {C}{C}{C}.",
+  "color_identity": [], "legalities": {"commander": "banned"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "mythic", "layout": "normal"},
+ {"name": "Test Preview Wall", "mana_cost": "{W}", "type_line": "Creature — Wall", "oracle_text": "Defender", "power": "0", "toughness": "4",
+  "color_identity": ["W"], "legalities": {"commander": "not_legal"}, "released_at": "2099-01-01", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "normal"},
+ {"name": "Test Old Unlegal", "mana_cost": "{B}", "type_line": "Sorcery", "oracle_text": "Draw a card.",
+  "color_identity": ["B"], "legalities": {"commander": "not_legal"}, "released_at": "2020-01-01", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "normal"},
+ {"name": "Test Oddity", "mana_cost": "{B}", "type_line": "Sorcery", "oracle_text": "Each opponent loses 2 life.",
+  "color_identity": ["B"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "normal"},
+ {"name": "Test Token", "mana_cost": "", "type_line": "Token Creature — Spirit", "oracle_text": "Flying",
+  "color_identity": ["W"], "legalities": {"commander": "legal"}, "released_at": "2026-01-02", "set": "tst", "set_name": "Smoke Test Set", "rarity": "common", "layout": "token"}
+]

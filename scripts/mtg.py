@@ -135,6 +135,12 @@ def stale_warning():
         n = len(sm.get("failures", []))
         out.append(f"! smoke test failing since {sm.get('since', '?')[:10]} ({n} check(s)); "
                    f"tools may be wrong until fixed. Details: tests/smoke_status.json")
+    try:                                    # new cards not yet set-reviewed (setreview.py, docs/SETREVIEW.md)
+        import setreview
+        sr = setreview.pending_line()
+        if sr: out.append(sr)
+    except Exception:
+        pass
     return "\n".join(out) or None
 
 def price(c):

@@ -348,6 +348,17 @@ def checks():
              must=["Tombstone Stairwell + Blood Artist", "Junji, the Midnight Sky"]),
         dict(name="explorer not found", cmd=S("explorer.py", "Totally Fake Card Name", "--offline"), expect_rc=1,
              must=["NOT FOUND: Totally Fake Card Name"]),
+        # ---- setreview.py: packets from a fixture set (offline); the watch itself needs Scryfall, so only status runs here
+        dict(name="setreview packets (fixture)", cmd=S("setreview.py", "build", "tst", "--from", "tests/setreview_cards.json",
+                                                      "--decks", tmp_deck("sr_zur", ["Zur the Enchanter"], "1 Island\n1 Swamp"),
+                                                      "--out", os.path.join(TMP, "setreview"), "--why"),
+             must=["Smoke Test Set (TST) | 6 playable new cards | 2 not legal: Test Banned Thing, Test Old Unlegal",
+                   "5 cards  search  1 | lands  1 | fits   1 | roles   1 | rest   1",
+                   "[search] Test Wayfinder: land search: basic Plains onto the battlefield",
+                   "[lands] Test Sanctum: utility", "[fits] Test Archivist: shares engine words with Zur the Enchanter (enchantment)",
+                   "[roles] Test Oddity: roles: wincon / drain", "[rest] Test Preview Wall"],
+             must_not=["Test Firebolt", "Test Token", "Test Sanctum: utility | roles: ramp"]),
+        dict(name="setreview status", cmd=S("setreview.py", "status"), must=["NEW-CARD WATCH"]),
         # ---- Fishpond (Forge-backed simulator). The parser units run on saved Forge logs, no Forge needed.
         dict(name="fishpond units", cmd=["tests/fishpond_units.py"], must=["units: all"]),
         dict(name="fishpond help", cmd=["-m", "fishpond"], must=["python3 -m fishpond run DECK", "gauntlet:NAME"]),
