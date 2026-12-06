@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-05",
- "since": "2026-07-08",
+ "checked": "2026-12-06",
+ "since": "2026-07-09",
  "note": "First printings (paper) per set, card -> date first seen. Written by scripts/setreview.py check in the daily refresh; reviews are recorded in decks/set_reviews.txt.",
  "sets": {
   "sld": {
@@ -10,7 +10,6 @@
    "cards": {
     "Baron Vladimir Harkonnen": "2026-12-05",
     "Chani, Blade of Sietch Tabr": "2026-12-05",
-    "Idolized": "2026-12-05",
     "Mohiam, Imperial Truthsayer": "2026-12-05",
     "Muad'Dib, Prophet Foretold": "2026-12-05",
     "Padishah Emperor Shaddam IV": "2026-12-05",
