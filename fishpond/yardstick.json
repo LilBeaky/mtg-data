@@ -7,5 +7,16 @@
   "Erebos, God of the Dead": {"rank": 5},
   "Wilson, Refined Grizzly": {"rank": 6, "win_turn": 7},
   "Araumi of the Dead Tide": {"rank": 7, "win_turn": 8},
-  "Ragost, Deft Gastronaut": {"rank": 8}
+  "Ragost, Deft Gastronaut": {"rank": 8},
+  "_sim": {
+    "_about": "Sim snapshot from docs/DECK_YARDSTICK.md (2026-10-17, patches 01-63; predates the turn plan). scripts/rotation.py reads it when no --runs are given: wins/seats, the winner's own-turn win median (fastest), the commander's first cast (median own turn).",
+    "Yusri, Fortune's Flame": {"wins": 14, "seats": 80, "win_turn": 9, "fastest": 5, "cmd": 4},
+    "Klauth, Unrivaled Ancient": {"wins": 20, "seats": 60, "win_turn": 11, "fastest": 7, "cmd": 6},
+    "Zur the Enchanter": {"wins": 6, "seats": 80, "win_turn": 11, "fastest": 9, "cmd": 6},
+    "Chulane, Teller of Tales": {"wins": 7, "seats": 60, "win_turn": 8, "fastest": 6, "cmd": 5},
+    "Erebos, God of the Dead": {"wins": 11, "seats": 40, "win_turn": 14, "fastest": 11, "cmd": 5},
+    "Wilson, Refined Grizzly": {"wins": 38, "seats": 100, "win_turn": 10, "fastest": 7, "cmd": 3},
+    "Araumi of the Dead Tide": {"wins": 3, "seats": 20, "win_turn": 10, "fastest": 9, "cmd": 4},
+    "Ragost, Deft Gastronaut": {"wins": 10, "seats": 80, "win_turn": 12, "fastest": 9, "cmd": 3}
+  }
 }

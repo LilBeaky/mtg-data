@@ -27,6 +27,7 @@ Re-clone every session (sandbox resets). Use git, not the GitHub API, for readin
 | EDHREC comparison | `edhrec_diff.py` (§9); audit runs it if a snapshot exists |
 | One card: who plays it, combos, strategies, build-arounds (not part of audits) | `explorer.py "Card"` (`docs/EXPLORER.md`) |
 | New set / new cards: what matters to each paper deck (`! set review pending`) | `setreview.py` (`docs/SETREVIEW.md`) |
+| Paper-deck rotation: overlap, speed, table feel; a new deck concept against the paper decks | `rotation.py [--concept LIST]` (`docs/ROTATION.md`) |
 | Data refresh | automatic (§12); `trim.py` is the manual fallback |
 
 Custom queries only when no tool answers; respect §7. Suggest folding useful ones into a tool.

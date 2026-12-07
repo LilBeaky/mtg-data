@@ -20,6 +20,7 @@ holds its full log).
 | `STATS_MATH.md` | `stats_math.py` functions and conventions. |
 | `EXPLORER.md` | `explorer.py`: one card's EDHREC context. |
 | `SETREVIEW.md` | `setreview.py`: the daily new-card watch and per-deck set-review packets, one review session per paper deck. |
+| `ROTATION.md` | `rotation.py`: the paper-deck rotation map and the three filters for a new deck concept. |
 | `GOLDFISH.md` | `goldfish.py` (frozen legacy, still working and in smoke). |
 
 ## Active plan

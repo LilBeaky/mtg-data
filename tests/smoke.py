@@ -359,6 +359,11 @@ def checks():
                    "[roles] Test Oddity: roles: wincon / drain", "[rest] Test Preview Wall"],
              must_not=["Test Firebolt", "Test Token", "Test Sanctum: utility | roles: ramp"]),
         dict(name="setreview status", cmd=S("setreview.py", "status"), must=["NEW-CARD WATCH"]),
+        # ---- rotation.py: the paper-deck map runs on the real paper lists; a concept adds the three filters
+        dict(name="rotation map (data)", data=True, cmd=S("rotation.py"),
+             must=["## 0 Decks", "## 1 Table feel", "## 2 Card-pool overlap", "## 3 Rotation room", "Sol Ring"]),
+        dict(name="rotation concept (data)", data=True, cmd=S("rotation.py", "--concept", "decks/Ians_Gargos_Hydras.txt"),
+             must=["+ concept Gargos", "~ Gargos", "Gargos lands in"]),
         # ---- Fishpond (Forge-backed simulator). The parser units run on saved Forge logs, no Forge needed.
         dict(name="fishpond units", cmd=["tests/fishpond_units.py"], must=["units: all"]),
         dict(name="fishpond help", cmd=["-m", "fishpond"], must=["python3 -m fishpond run DECK", "gauntlet:NAME"]),
