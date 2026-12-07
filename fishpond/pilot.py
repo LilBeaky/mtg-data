@@ -176,7 +176,7 @@ def _seats_of(r, g, hero, tag):
     for s in seats:
         deck = (reach.get(s) or {}).get("commander") or decks.get(s, f"seat {s}")
         ex = lambda t: f"{tag} g{r['game']} s{s} t{t}" + (f" (own {own[t][1]})" if t in own and own[t][0] == s else "")
-        f = {"deck": deck, "won": str(r.get("winner")) == s, "have": have, "ev": defaultdict(list), "n": {}}
+        f = {"seat": s, "game": r.get("game"), "deck": deck, "won": str(r.get("winner")) == s, "have": have, "ev": defaultdict(list), "n": {}}
         ev = f["ev"]
         d = deaths.get(s)
         # commander affordable and left out of the plan, not cast that turn

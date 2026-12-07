@@ -377,7 +377,7 @@ def _report(meta, records, builds, as_json, run_dir):
         print(json.dumps(out, indent=1, default=str)); return
     import io, contextlib
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf): rp.print_all(meta, by)
+    with contextlib.redirect_stdout(buf): rp.print_all(meta, by, run_dir=run_dir)
     text = buf.getvalue()
     print(text, end="")
     with open(os.path.join(run_dir, "report.txt"), "w", encoding="utf-8") as fh: fh.write(text)

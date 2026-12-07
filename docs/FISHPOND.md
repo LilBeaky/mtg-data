@@ -124,6 +124,8 @@ or power columns.
 
 ## Reading the report
 
+**Headline (top of every report; from 2026-12-07).** Before the header, one block per build: the win rate with its 95% interval (and again without pilot-error losses, flagged "pilot-sensitive" when they are more than 20% of losses); how the deck wins (routes, with the win turn P10/median/P90 in your turns); how it loses (route with the decks that did it, the loss turn, the top killing blows); unfinished games and why; and your seat's pilot errors, each with game and turn references (`gGAME TYOUR-TURN (tTABLE-TURN)`): the `surge_trap`/`oracle_trap` tags plus `fishpond pilot`'s failures for seat 1 (commander left out of the plan, closer or engine never played, answers held then killed, castable card held idle, loops stopped short). A study's report prints the same block per hero deck across its pods, with the pod named in each reference. Quote this block first; the sections below explain it.
+
 **Header.** Lookahead mode (with pauses and crash replays), game time, win rate with a 95% interval, mulligans (the first is free in multiplayer; Forge's own keep logic), losses, unfinished games and why; **wins by route** (combat, noncombat, commander damage, poison, alternate win: CARD); **losses by reason** with the killing seat (decked, life, poison, commander damage, an opponent's alternate win); for decking losses, the last spell the user's deck cast; game length in the user's turns for wins and losses; turn order (1st to 4th) with the win rate in each; pilot tags; the dummy check.
 
 **Pilot tags** separate rules outcomes from pilot decisions. Always report them next to the win rate:

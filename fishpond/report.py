@@ -43,6 +43,109 @@ def groups_for(meta_track, extra_track, key, hero):
             groups.append((k, re.compile("^" + re.escape(ln) + "$")))
     return groups
 
+PILOT_TAG_LABELS = {"surge_trap": "decked in the turn Primal Surge resolved (surge_trap)",
+                    "oracle_trap": "win-the-game card cast while draw triggers decked you first (oracle_trap)"}
+HEADLINE_REFS = 6                                  # game references shown per pilot-error line
+
+def _refs(xs, k=HEADLINE_REFS):
+    return ", ".join(xs[:k]) + (f", +{len(xs) - k} more" if len(xs) > k else "")
+
+def _ref(x, strip):
+    """pilot.py's example 'POD gG s1 tT (own N) detail' as 'gG T N (t T) detail'; the pod name is kept for studies."""
+    if strip and x.startswith(strip + " "): x = x[len(strip) + 1:]
+    x = re.sub(r" s1\b", "", x, count=1)
+    x = re.sub(r"\bt(\d+) \(own (\d+)\)", r"T\2 (t\1)", x)
+    return re.sub(r"\bown (\d+)-(\d+)\b", r"T\1-T\2", x)
+
+def hero_pilot_errors(runs, records, strip_tag=True):
+    """Seat 1's pilot failures (fishpond/pilot.py) in these records: [(label, [refs])], or None when the logs can't be read."""
+    from . import pilot
+    from collections import defaultdict
+    if not runs: raise FileNotFoundError("no run folder")
+    ev = defaultdict(list)
+    for run in runs:
+        meta = __import__("json").load(open(os.path.join(run, "meta.json"), encoding="utf-8"))
+        hero = meta.get("commander") or os.path.basename(meta.get("deck", "you"))
+        tag = os.path.basename(os.path.normpath(run))
+        logs = pilot.game_logs(run)
+        for r in records:
+            if r.get("_pod") not in (None, tag): continue      # a study's records carry their pod
+            g = logs.get(r.get("log_id"), defaultdict(list, life0={}))
+            for f in pilot._seats_of(r, g, hero, tag):
+                if f["seat"] != "1": continue
+                for name, xs in f["ev"].items(): ev[name].extend(_ref(x, tag if strip_tag else None) for x in xs)
+    return [(label, ev[name]) for name, label, _ in pilot.FAILURES if ev.get(name)]
+
+def print_headline(label, records, runs, meta=None, strip_tag=True):
+    """The top-of-report summary: win rate with its interval, how the deck wins and loses, and its pilot errors with
+    game and turn references (goldfish's report layout follows it unchanged)."""
+    n = len(records)
+    if not n: return
+    w = sum(1 for r in records if r["result"] == "win")
+    los = [r for r in records if r["result"] == "loss"]
+    unf = [r for r in records if r["result"] == "draw"]
+    mode = mode_of(records)
+    sim = (meta or {}).get("sim")
+    print(f"## HEADLINE: {label} | {n} games | {mode}" + (f" | lookahead {sim}" if sim else ""))
+    tagged = [r for r in los if set(r.get("tags", [])) & PILOT_ERRORS]
+    line = f"win rate      {share(w, n)} ({w} of {n}), {ci(w, n)}"
+    if tagged and n > len(tagged):
+        rest = n - len(tagged)
+        line += f"; {share(w, rest)} ({w} of {rest}, {ci(w, rest)}) without the {len(tagged)} pilot-error loss(es)"
+    if tagged and len(tagged) / len(los) > 0.2: line += ". Pilot-sensitive: read the headline rate as a floor"
+    print(line)
+    if w:
+        routes = Counter(r.get("route") or "?" for r in records if r["result"] == "win")
+        wt = sorted(r["end_t"] for r in records if r["result"] == "win" and r.get("end_t") is not None)
+        print(f"how it wins   {w}: " + " | ".join(f"{k} {v} ({share(v, w)})" for k, v in routes.most_common(6))
+              + (f"; on your turn P10 T{sr.q(wt, .1)} / median T{sr.q(wt, .5)} / P90 T{sr.q(wt, .9)}" if wt else ""))
+    else:
+        print("how it wins   no wins")
+    if los:
+        seat_deck = lambda r, k: next((p["deck"] for p in r.get("pod") or [] if p["seat"] == k), f"seat {k}")
+        by_route, killers = Counter(), {}
+        for r in los:
+            l = r["loss"]
+            rt = l.get("route") or l.get("why") or "?"
+            if l.get("src") and l.get("why") in ("alternate win", "spell effect", "opponent alternate win"): rt += f": {l['src']}"
+            by_route[rt] += 1
+            k = "you" if l.get("by") == 1 else seat_deck(r, l["by"]) if l.get("by") else None
+            if k: killers.setdefault(rt, Counter())[k] += 1
+        lt = sorted(r["loss"]["t"] for r in los if r["loss"].get("t") is not None)
+        parts = []
+        for k, v in by_route.most_common(6):
+            kl = killers.get(k)
+            parts.append(f"{k} {v} ({share(v, len(los))}" + (f"; by " + ", ".join(f"{d} {c}" for d, c in kl.most_common(3)) if kl else "") + ")")
+        print(f"how it loses  {len(los)}: " + " | ".join(parts)
+              + (f"; on your turn P10 T{sr.q(lt, .1)} / median T{sr.q(lt, .5)} / P90 T{sr.q(lt, .9)}" if lt else ""))
+        src = Counter(r["loss"]["src"] for r in los if r["loss"].get("by") not in (None, 1) and r["loss"].get("src"))
+        if src: print("  killing blows: " + " | ".join(f"{k} {v}" for k, v in src.most_common(5)))
+    else:
+        print("how it loses  no losses")
+    if unf:
+        why = Counter({"cap": "turn cap"}.get(r.get("stop"), r.get("stop")) if r.get("stop") not in (None, "natural")
+                      else "no winner" for r in unf)
+        print(f"unfinished    {len(unf)}: " + " | ".join(f"{k} {v}" for k, v in why.most_common()))
+    pod = "" if strip_tag else "POD "
+    print(f"pilot errors  (your seat only; {pod}gGAME TYOUR-TURN (tTABLE-TURN); open one: python3 -m fishpond show "
+          f"{'POD_DIR' if pod else 'RUN_DIR'} GAME --log)")
+    rows = []
+    for t in sorted(PILOT_ERRORS):
+        xs = [f"{(r['_pod'] + ' ') if r.get('_pod') and not strip_tag else ''}g{r['game']} T{r['loss']['t']}"
+              for r in tagged if t in r.get("tags", [])]
+        if xs: rows.append((PILOT_TAG_LABELS.get(t, t), xs))
+    try:
+        rows += [(lab, xs) for lab, xs in hero_pilot_errors(runs, records, strip_tag) if lab != "decked itself"]
+        read = True
+    except Exception as e:                    # an old run without logs: say so, never print a false "none"
+        read = False
+        print(f"  failure scan not read ({type(e).__name__}: {e}); only the record's tags are shown")
+    for lab, xs in rows:
+        games = len({x.split(" ")[0] if strip_tag else " ".join(x.split(" ")[:2]) for x in xs})
+        print(f"  {lab} x{len(xs)}" + (f" in {games} games" if games != len(xs) else "") + f": {_refs(xs)}")
+    if not rows and read: print("  none found")
+    print()
+
 def print_header(meta, records, ex):
     n = ex["n"]
     print(f"=== FISHPOND: {meta['commander']} | {meta['cards']} cards | {n} games | {mode_of(records)} | Forge {meta['forge']} | "
@@ -239,8 +342,8 @@ def print_cards(label, ex, hero, meta, T):
     cc = ex["cmd_casts"]
     if cc: print(f"commander casts per game: avg {sr.mean(cc):.2f}, max {max(cc)} (recasts pay tax)")
 
-def print_all(meta, builds, approx_notes=None):
-    """builds: [(label, records, hero Deck)]."""
+def print_all(meta, builds, approx_notes=None, run_dir=None):
+    """builds: [(label, records, hero Deck)]. run_dir: the run's folder (its logs feed the headline's pilot errors)."""
     T = meta["turns"]
     approx_notes = approx_notes if approx_notes is not None else (mx.APPROX_CLI if meta["engine"] == "cli" else mx.APPROX_HARNESS)
     summaries = []
@@ -253,7 +356,12 @@ def print_all(meta, builds, approx_notes=None):
         if "hand" in res["rec"]:
             for t in sm["turns"]: sm["turns"][t]["hand"]["leq1"] = round(sr.mean([1 if h <= 1 else 0 for h in res["rec"]["hand"][t]]), 4)
         summaries.append((label, sm, ex))
-        if i == 0: print_header(meta, records, ex)
+        if i == 0:
+            rd = run_dir or meta.get("run_dir")
+            for lab, recs, _ in builds:
+                print_headline(meta.get("commander") or lab if len(builds) == 1 else f"{meta.get('commander') or ''} [{lab}]".strip(),
+                               recs, [rd] if rd and os.path.isdir(rd) else [], meta)
+            print_header(meta, records, ex)
         stops = [x for r in records for x in r.get("loops") or [] if x.get("event") == "stop"]
         if stops:
             from collections import Counter

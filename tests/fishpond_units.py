@@ -245,6 +245,24 @@ with _tf2.TemporaryDirectory() as _d3:
     check("pilot: rates (no land T1-4, 5-card keep, 2-land seven)", [_pl.rate(_pa, n, s) for n, _, s in _pl.RATES], [50.0, 50.0, 50.0])
     check("pilot: an example names pod, game, seat and turn", _pa["ex"]["cmd_waits"], ["T01_pod g0 s1 t1 (own 1)"])
     check("pilot: report prints", _pl.report(_pl.tally([_d3]), _pl.tally([_d3]))[0].startswith("pilot failures, every seat: 4 seat-games"), True)
+    # the report's headline on the same pod: a win, a surge_trap loss (no log block) and an unfinished game
+    import io as _io, contextlib as _cl
+    from fishpond import report as _rp
+    _hw = dict(_rec, result="win", route="combat", end_t=10, tags=[])
+    _hl = dict(game=1, log_id=99, result="loss", route=None, end_t=7, tags=["self_decked", "surge_trap"], pod=_rec["pod"], deaths=[],
+               loss={"why": "decked", "route": "decked", "by": None, "src": None, "t": 7, "last_cast": "Primal Surge"})
+    _hd = dict(game=2, log_id=98, result="draw", route=None, end_t=12, tags=[], pod=_rec["pod"], deaths=[], loss=None, stop="cap")
+    _hb = _io.StringIO()
+    with _cl.redirect_stdout(_hb): _rp.print_headline("Klauth", [_hw, _hl, _hd], [_run])
+    _ht = _hb.getvalue()
+    check("headline: win rate with interval, both readings", "win rate      33.3% (1 of 3), 95% CI" in _ht and "50.0% (1 of 2" in _ht, True)
+    check("headline: wins, losses, unfinished", ("how it wins   1: combat 1 (100.0%)" in _ht, "how it loses  1: decked 1 (100.0%)" in _ht,
+                                                 "unfinished    1: turn cap 1" in _ht), (True, True, True))
+    check("headline: pilot errors name game and turn", ("(surge_trap) x1: g1 T7" in _ht, "left out of the plan x1: g0 T1 (t1)" in _ht,
+                                                       "Walking Ballista" in _ht), (True, True, True))
+    _hb = _io.StringIO()
+    with _cl.redirect_stdout(_hb): _rp.print_headline("Klauth", [_hw], [])
+    check("headline: no run folder is said, not 'none found'", ("not read" in _hb.getvalue(), "none found" in _hb.getvalue()), (True, False))
 
 # the runner's pool (fishpond/runner.py Pool): JVMs sharing one queue of games, against a stand-in for ForgeRunner --queue
 import subprocess as _sp, tempfile as _tf2

@@ -196,6 +196,13 @@ def report(out):
           + f"; per-decision lookahead fallbacks "
           f"{sum(e.get('sim_decision_fallbacks', 0) for e in ends)}; games replayed without lookahead "
           f"{sum(1 for e in ends if e.get('sim_fallback'))}; games with lookahead paused (prepared cards or a 150+ permanent board) {sum(1 for e in ends if e.get('sim_pauses'))}")
+    # headline per hero deck (all its pods): win rate, how it wins and loses, pilot errors with pod, game and turn
+    from . import report as rp
+    for hero in sorted({r["_hero"] for r in recs}):
+        hr = [r for r in recs if r["_hero"] == hero]
+        print()
+        rp.print_headline(f"{hero} (your seat, {len({r['_pod'] for r in hr})} pod(s))", hr,
+                          [os.path.join(out, p) for p in sorted({r["_pod"] for r in hr})], strip_tag=False)
     # per deck: seat-games, single-survivor wins over decided games, kills, deaths, how it won
     a = defaultdict(lambda: {"games": 0, "decided": 0, "wins": 0, "kills": 0, "deaths": 0, "how": Counter()})
     for r in recs:
