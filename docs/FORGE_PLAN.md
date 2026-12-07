@@ -82,10 +82,26 @@ item is done, move its numbers into the commit and FORGE_ISSUES and delete it he
   2.3 (3.5); commander never resolved 18.3 (18.1; Niv-Mizzet 61, Witherbloom 40, Zhulodok 35, Lumra 32 per 100 of their seats).
   Meters new since: closer available and never played 3.0 (Zur 21, Niv 12), counter kept then killed by the caster 3.4 (Zur,
   Yusri 19, Araumi 17), wipe refused then dead within 2 rounds 3.8 (25 of them would have hit the killer).
+- **Baseline on 01-129, run 2026-12-07** (`baseline129_20261207`: the round-robin, 20 pods x 80 games on the 01-123
+  baseline's pod seeds, 1600 games, 6400 seat-games, 53.5 h of game time in 5 h 22 min on the queue, 2 lanes x 5). 1578
+  natural endings, 16 game timeouts, 6 turn caps (Lumra undecided in 23 of its 400 games); 0 lookahead fallbacks or crash
+  replays; lookahead paused in 412 games (26%, as before). **21 AI decision timeouts, 14 finished in hurry mode** (0 in 300
+  on 01-123): the recurrence that reopens the 120 s decision below; not yet traced to boards or to machine load (10 JVMs).
+  Wins over decided games, every seat (01-123's 75 seat-games in brackets, each ±11 points, so no deck's change is outside
+  noise): Wilson 47% (41), Xyris 44 (47), Heliod 44 (45), Niv-Mizzet 30 (31), Zur 30 (31), Zhulodok 27 (23), Klauth 25 (34;
+  its list gained `key` and `plan` headers 2026-11-26), Yusri 24 (25), Erebos 21 (30), Chulane 19 (16), Lumra 19 (14),
+  Witherbloom 18 (19), Jarad 16 (18), Ragost 15 (10), Araumi 11 (5), Omnath 8 (11). `fishpond pilot --vs` the 01-123 run,
+  per 100 seat-games: commander left out 8.5 (7.3), **Wilson still 104 per 100 of its seats, so patch 124 did not clear the
+  Background flag** (check the meter and the plan value before reading it as the pilot); decked itself 1.3 (1.4), **Chulane
+  12 (13): patch 128's guard did not move Chulane's decking**; closer never played 2.6 (3.0; Niv 15, Zur 10, Heliod 8);
+  engine never played 1.3 (0.9); killed itself 0.7 (0.5); removal held then killed 4.2 (4.4); counter kept then killed 3.0
+  (3.4; Zur 23, Yusri 13); wipe refused then dead 3.4 (3.8; 113 would have hit the killer); castable held 3+ turns idle 21.1
+  (24.2; Witherbloom 43, Jarad 37, Lumra 35, Wilson 34); loops stopped 1.9 (2.3); commander never resolved 18.1 (18.3);
+  missed land drops T1-4 6.4% (6.4%). Saved beside the run: `study_report.txt`, `pilot_vs_125.txt`, `sequencing.txt`.
 - **Direction (the user, 2026-10-30):** most decks play reasonably now; pilot tuning winds down and the focus moves to tools the
   user runs through the simulator, starting with the swap-list tester (Backlog). Pilot fixes from here are for failures the baseline
   measures, not new tuning.
-- **Reference runs** (`data/fishpond/` on the Windows box, gitignored): `trends_20261027` (the round-robin, 01-106, 80 games),
+- **Reference runs** (`data/fishpond/` on the Windows box, gitignored): `baseline129_20261207` (01-129, 1600 games), `baseline125_20261104` (01-123, 300 games), `trends_20261027` (the round-robin, 01-106, 80 games),
   `pilot_20261028` + `pilot_20261028b` (01-111, 500 games), `pilot_20261028c` (01-116, 360 games), `bracket1000_20261021` (its
   slowest games are the speed replays), `study150_20261014*` (the win-line runs).
 
