@@ -115,7 +115,7 @@ def print_headline(label, records, runs, meta=None, strip_tag=True):
         parts = []
         for k, v in by_route.most_common(6):
             kl = killers.get(k)
-            parts.append(f"{k} {v} ({share(v, len(los))}" + (f"; by " + ", ".join(f"{d} {c}" for d, c in kl.most_common(3)) if kl else "") + ")")
+            parts.append(f"{k} {v} ({share(v, len(los))}" + (f"; by " + ", ".join(f"{d.split(',')[0]} {c}" for d, c in kl.most_common(3)) if kl else "") + ")")
         print(f"how it loses  {len(los)}: " + " | ".join(parts)
               + (f"; on your turn P10 T{sr.q(lt, .1)} / median T{sr.q(lt, .5)} / P90 T{sr.q(lt, .9)}" if lt else ""))
         src = Counter(r["loss"]["src"] for r in los if r["loss"].get("by") not in (None, 1) and r["loss"].get("src"))
