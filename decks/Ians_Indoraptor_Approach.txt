@@ -1,0 +1,71 @@
+# bracket: 3 (high) / low 4 (unconfirmed; from Ian's July 2026 read)
+# plan: Ramp to 6, cast Dragon's Approach + Indoraptor the same turn so Indoraptor enters huge off bloodthirst. Keep casting Approach to burn; at five Approaches in the yard, fetch Shivan Hellkite to trigger Indoraptor's enrage repeatedly. Value burn from there.
+# notes: Concept brew, not built (shelved July 2026 on power-budget grounds). Inspired the Nov 2026 Tiny Leaders Indoraptor deck. Obosh companion optional.
+Commander
+1 Indoraptor, the Perfect Hybrid
+
+Companion
+1 Obosh, the Preypiercer
+
+Deck
+1 Beledros Witherbloom
+1 Birds of Paradise
+1 Birgi, God of Storytelling
+1 Blood Crypt
+1 Bloodstained Mire
+1 Bonehoard Dracosaur
+1 Branching Evolution
+1 Bushwhack
+1 Command Tower
+1 Deathcap Glade
+1 Descent into Avernus
+1 Dragon Mage
+27 Dragon's Approach
+1 Electro, Assaulting Battery
+1 Exotic Orchard
+1 Fiery Inscription
+5 Forest
+1 Haunted Ridge
+1 Ignoble Hierarch
+1 Jeska's Will
+1 Jund Panorama
+1 Karplusan Forest
+1 Klauth, Unrivaled Ancient
+1 Knollspine Dragon
+1 Llanowar Wastes
+1 Locket of Yesterdays
+1 Luxury Suite
+1 Mana Geyser
+5 Mountain
+1 Noxious Field
+1 Overgrown Tomb
+1 Painful Truths
+1 Prismatic Vista
+1 Requiem Monolith
+1 Return of the Wildspeaker
+1 Rhino's Rampage
+1 Rile
+1 Riveteers Overlook
+1 Rockfall Vale
+1 Rogue's Passage
+1 Savage Stomp
+1 Selvala, Heart of the Wilds
+1 Semblance Anvil
+1 Shivan Hellkite
+1 Sol Ring
+1 Spire Garden
+1 Stomping Ground
+1 Sulfurous Springs
+5 Swamp
+1 Tainted Strike
+1 The Ozolith
+1 Thrumming Stone
+1 Toxic Deluge
+1 Twinflame Tyrant
+1 Uncivil Unrest
+1 Undergrowth Stadium
+1 Valakut Awakening
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Wooded Foothills
+1 Ziatora's Proving Ground
