@@ -1,0 +1,286 @@
+# commander: Tajic, Blade of the Legion
+# variant: all
+# url: https://json.edhrec.com/pages/commanders/tajic-blade-of-the-legion.json
+# decks: 691
+# fetched: 2026-10-11
+The Queen of Dale|6|2|100
+Repurposed Enforcer|5|5|39
+Loyal Tutor|5|5|39
+Gleaming Splendor|5|-9|86
+Orcrist, Goblin-cleaver|4|-9|95
+Boros Charm|55|9
+Assemble the Legion|54|46
+Swords to Plowshares|53|-13
+Odric, Lunarch Marshal|44|39
+Frontline Medic|43|41
+Odric, Master Tactician|42|38
+Path to Exile|42|-16
+Blasphemous Act|41|8
+Swiftfoot Boots|40|0
+Aurelia, the Warleader|38|25
+Firefist Striker|11|11
+Daring Skyjek|6|6
+Ordruun Veteran|8|8
+Boros Mastiff|5|5
+Angelic Overseer|5|5
+Wojek Halberdiers|12|12
+Bomber Corps|7|6
+Boros Elite|19|18
+Viashino Firstblade|5|5
+Commander Mustard|22|22
+Mentor of the Meek|36|26
+Tajic, Legion's Edge|35|31
+Captain of the Watch|34|31
+Legion Loyalist|34|32
+Iroas, God of Victory|32|22
+Swiftblade Vindicator|30|26
+Keeper of the Accord|30|24
+Baird, Argivian Recruiter|29|26
+Skyknight Vanguard|27|22
+Preeminent Captain|25|25
+Sun Titan|25|11
+Aurelia, the Law Above|24|15
+Firemane Avenger|22|20
+Myrel, Shield of Argive|22|17
+Valiant Veteran|21|20
+Hero of Bladehold|21|19
+Archetype of Courage|21|20
+Esper Sentinel|20|-3
+Field Marshal|19|18
+Boros Reckoner|19|16
+Firemane Commando|19|14
+Darien, King of Kjeldor|18|16
+Blade Historian|18|8
+Daru Warchief|17|16
+Precinct Captain|17|17
+Gisela, Blade of Goldnight|17|6
+Thalia, Heretic Cathar|17|13
+Brash Taunter|16|11
+Puresteel Paladin|16|-1
+Haazda Marshal|15|14
+Akroan Hoplite|15|14
+Ballyrush Banneret|14|13
+Aurelia, Exemplar of Justice|13|10
+Rescue Retriever|13|12
+Paladin Elizabeth Taggerdy|13|11
+Tori D'Avenant, Fury Rider|12|9
+Legion Warboss|12|7
+Stoneforge Mystic|12|2
+Knight of the White Orchid|12|4
+Siege Veteran|12|11
+Skyknight Legionnaire|12|11
+Solemn Simulacrum|12|-8
+Stuffy Doll|11|9
+Anim Pakal, Thousandth Moon|11|0
+Agrus Kos, Wojek Veteran|11|11
+Adeline, Resplendent Cathar|11|3
+Brimaz, King of Oreskos|10|9
+Truefire Captain|10|9
+Boros Challenger|10|9
+Boros Strike-Captain|9|9
+Wear // Tear|32|13
+Deflecting Palm|23|5
+Chaos Warp|23|-7
+Unbreakable Formation|23|15
+Legion Leadership|22|5
+Generous Gift|22|-7
+Master Warcraft|18|14
+Raise the Alarm|15|12
+Enlightened Tutor|15|0
+Flawless Maneuver|14|-3
+Lightning Helix|14|6
+Response // Resurgence|14|9
+Akroma's Will|14|1
+Teferi's Protection|13|-2
+Return to Dust|13|10
+Call the Coppercoats|12|7
+Stroke of Midnight|11|-4
+Disenchant|10|6
+Gideon's Sacrifice|9|8
+Justice Strike|9|7
+Entrapment Maneuver|9|8
+Make a Stand|8|6
+Deflecting Swat|8|-9
+Abrade|7|-5
+Chance for Glory|7|4
+Thrill of Possibility|7|-4
+Arcbond|6|5
+Lightning Bolt|6|-4
+Brave the Elements|6|5
+Aurelia's Fury|6|3
+Rootborn Defenses|5|2
+Lorehold Charm|5|-6|243
+Condemn|5|4
+Shattering Blow|5|4
+Martial Coup|34|30
+Wrath of God|22|18
+Austere Command|22|7
+Open the Armory|20|7
+Vandalblast|17|2
+Vanquish the Horde|15|11
+Day of Judgment|15|13
+Steelshaper's Gift|14|2
+Finale of Glory|14|12
+Rip Apart|12|0
+Chain Reaction|11|8
+Heroic Reinforcements|11|9
+Deafening Clarion|10|7
+Faithless Looting|9|-9
+Cleansing Nova|9|7
+Deploy to the Front|9|7
+Fumigate|9|6
+Launch the Fleet|7|6
+Star of Extinction|7|5
+Jeska's Will|6|-9
+Hour of Revelation|5|5
+Farewell|5|-4
+Rout|5|5
+Shatter the Sky|5|5
+Doomskar|5|5
+Sword of the Animist|27|11
+Pariah's Shield|24|23
+Lightning Greaves|22|-7
+Sunforger|19|6
+Embercleave|19|12
+Loxodon Warhammer|18|11
+Skullclamp|15|1
+Blackblade Reforged|13|2
+Horn of Gondor|12|10
+Worldslayer|11|10
+Vanquisher's Banner|11|7
+Shadowspear|10|1
+Sword of Feast and Famine|10|1
+Helm of the Host|9|2
+Sword of Vengeance|9|5
+Basilisk Collar|9|-5
+Herald's Horn|8|4
+Horn of Valhalla|8|7
+Oketra's Monument|8|4
+The Reaver Cleaver|8|-3
+Inquisitor's Flail|8|7
+Whispersilk Cloak|8|3
+Wayfarer's Bauble|8|-2
+Blazing Sunsteel|8|6
+Fiendlash|7|6
+Hammer of Nazahn|7|-2
+Sword of Fire and Ice|7|1
+Mask of Memory|7|-1
+Veteran's Armaments|7|6
+Champion's Helm|7|2
+Sword of Hearth and Home|7|1
+Aegis of the Legion|7|5
+Darksteel Plate|7|3
+Spear of Heliod|6|6
+Fireshrieker|6|3
+Glimmer Lens|6|2
+Tenza, Godo's Maul|6|5
+Haunted Cloak|6|4
+Trailblazer's Boots|6|0
+Pearl Medallion|5|-1
+Tome of Legends|5|2
+Pariah|29|28
+Legion's Initiative|24|20
+Warleader's Call|20|8
+Cathars' Crusade|19|14
+Mobilization|18|17
+Gleam of Battle|18|17
+Land Tax|16|5
+Smothering Tithe|14|-4
+Fighter Class|13|3
+Brave the Sands|12|11
+Sigarda's Aid|12|1
+Rising of the Day|12|7
+Windcrag Siege|11|1|569
+With Great Power . . .|10|9|415
+True Conviction|10|7
+Tocasia's Welcome|9|0
+Anointed Procession|8|0
+Chivalric Alliance|8|6
+Shared Animosity|8|3
+Intangible Virtue|8|2
+Pain for All|8|6|448
+Paladin Class|7|6
+Reconnaissance|7|0
+Impact Tremors|7|-8
+Glory of Warfare|7|6
+Trouble in Pairs|7|-1
+Ghostly Prison|6|-3
+SOLDIER Military Program|6|5|505
+Flowering of the White Tree|5|0
+Legion Loyalty|5|4
+Forge Anew|5|-5
+Elspeth, Sun's Champion|25|19
+Elspeth, Knight-Errant|9|8
+Gideon Blackblade|8|7
+Basri Ket|6|5
+Elspeth, Storm Slayer|5|-1|579
+Sunhome, Fortress of the Legion|38|22
+Rogue's Passage|35|5
+Slayers' Stronghold|34|14
+Minas Tirith|17|4
+Windbrisk Heights|16|9
+Axgard Armory|15|8
+Temple of the False God|14|6
+Castle Ardenvale|12|5
+War Room|11|3
+Reliquary Tower|10|-9
+Castle Embereth|9|3
+Emeria, the Sky Ruin|9|4
+Needle Spires|8|3
+Arena of Glory|8|-2
+Eiganjo, Seat of the Empire|7|-5
+Secluded Steppe|7|3
+Restless Bivouac|7|1
+Buried Ruin|6|-7
+Hanweir Battlements|6|4
+Forgotten Cave|6|2
+Darksteel Citadel|6|-2
+Sol Ring|76|-8
+Arcane Signet|60|-19
+Boros Signet|52|4
+Talisman of Conviction|36|-15
+Mind Stone|19|-5
+Commander's Sphere|18|5
+Boros Keyrune|13|12
+Fellwar Stone|13|-12
+Boros Cluestone|13|10
+Boros Locket|10|8
+Darksteel Ingot|9|8
+Patchwork Banner|8|1
+Marble Diamond|7|2
+Fire Diamond|6|1
+Thought Vessel|6|-7
+Command Tower|74|-12
+Clifftop Retreat|57|-10
+Boros Garrison|50|16
+Battlefield Forge|46|-12
+Temple of Triumph|46|10
+Sacred Foundry|42|-6
+Rugged Prairie|37|-9
+Wind-Scarred Crag|34|17
+Furycalm Snarl|33|-11
+Boros Guildgate|31|24
+Sundown Pass|29|-11
+Path of Ancestry|29|12
+Evolving Wilds|28|10
+Spectator Seating|28|-11
+Arid Mesa|20|-9
+Terramorphic Expanse|19|5
+Needleverge Pathway|18|-7
+Radiant Summit|17|-9|448
+Inspiring Vantage|17|1
+Myriad Landscape|16|0
+Exotic Orchard|16|-14
+Sunbillow Verge|14|-11|632
+Sunscorched Divide|13|-10
+Rustvale Bridge|12|1
+Elegant Parlor|12|-8
+Sunbaked Canyon|12|-5
+Sacred Peaks|11|0
+Stone Quarry|10|7
+Plateau|10|-2
+Alpine Meadow|7|2
+Fabled Passage|6|-6
+Turbulent Steppe|6|-11|240
+Abraded Bluffs|5|0
+Lorehold Campus|5|1
