@@ -1,0 +1,106 @@
+# bracket: 4
+# plan: Zur fetches discard punisher enchantments (Waste Not, Megrim, Liliana's Caress) and draw engines; hand attack, wheels, and draw-punishers turn opponents' hands into zombies, mana, cards and damage. Proxy list, budgetless.
+# key: Waste Not; Megrim; Liliana's Caress; Necropotence; Windfall
+# package: Punishers = Waste Not + Megrim + Liliana's Caress + Raiders' Wake + Shrieking Affliction + Bandit's Talent + Underworld Dreams
+# package: Wheels = Windfall + Whispering Madness + Wheel and Deal + Jace's Archivist
+Commander
+1 Zur the Enchanter
+Deck
+1 Command Tower
+1 Underground Sea
+1 Scrubland
+1 Tundra
+1 Watery Grave
+1 Godless Shrine
+1 Hallowed Fountain
+1 Polluted Delta
+1 Marsh Flats
+1 Flooded Strand
+1 Bloodstained Mire
+1 Misty Rainforest
+1 Sunken Ruins
+1 Fetid Heath
+1 Mystic Gate
+1 Drowned Catacomb
+1 Isolated Chapel
+1 Glacial Fortress
+1 Shipwreck Marsh
+1 Shattered Sanctum
+1 Deserted Beach
+1 City of Brass
+1 Mana Confluence
+1 Reflecting Pool
+1 Urborg, Tomb of Yawgmoth
+1 Cabal Coffers
+1 Ancient Tomb
+1 Otawara, Soaring City
+1 Takenuma, Abandoned Mire
+1 Eiganjo, Seat of the Empire
+2 Swamp
+1 Island
+1 Plains
+1 Sol Ring
+1 Mana Vault
+1 Arcane Signet
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Fellwar Stone
+1 Chrome Mox
+1 Smothering Tithe
+1 Waste Not
+1 Megrim
+1 Liliana's Caress
+1 Necropotence
+1 Rhystic Study
+1 Mystic Remora
+1 Animate Dead
+1 Necromancy
+1 Hopeless Nightmare
+1 Disinformation Campaign
+1 Words of Waste
+1 Underworld Dreams
+1 Shrieking Affliction
+1 Ghostly Prison
+1 Detention Sphere
+1 Raiders' Wake
+1 Bandit's Talent
+1 Painful Quandary
+1 Hymn to Tourach
+1 Mind Twist
+1 Thoughtseize
+1 Inquisition of Kozilek
+1 Duress
+1 Windfall
+1 Whispering Madness
+1 Wheel and Deal
+1 Jace's Archivist
+1 Liliana of the Veil
+1 Rankle, Master of Pranks
+1 Tinybones, Trinket Thief
+1 Tergrid, God of Fright
+1 Notion Thief
+1 Orcish Bowmasters
+1 Sheoldred, the Apocalypse
+1 Narset, Parter of Veils
+1 Grief
+1 Underground River
+1 Tourach, Dread Cantor
+1 Victor, Valgavoth's Seneschal
+1 Morphic Pool
+1 Force of Will
+1 Fierce Guardianship
+1 Mana Drain
+1 Counterspell
+1 Swords to Plowshares
+1 Anguished Unmaking
+1 Vindicate
+1 Toxic Deluge
+1 Cyclonic Rift
+1 Deadly Rollick
+1 Teferi's Protection
+1 Demonic Tutor
+1 Vampiric Tutor
+1 Enlightened Tutor
+1 Imperial Seal
+1 Reanimate
+1 Lightning Greaves
