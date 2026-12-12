@@ -1,0 +1,202 @@
+# commander: Arcum Dagsson
+# variant: cedh
+# url: https://edhrec.com/commanders/arcum-dagsson/cedh
+# decks: 427
+# fetched: 2026-12-12
+Deep Space 9|71|68|112
+Class-4 Tactical Cube|32|32|106
+Dominion Saboteur|6|5|175
+Ring of Unity|3|2|88
+Seven of Nine, Unassimilated|1|0|112
+Fierce Guardianship|95|73
+Force of Will|95|78
+Silver Myr|92|80
+The One Ring|91|79
+Corridor Monitor|91|89
+Portal to Phyrexia|91|86
+Mystic Remora|91|65
+Marvin, Murderous Mimic|90|87
+Crashing Drawbridge|89|86
+Filigree Sages|87|86
+Night Scythe|16|16
+Tomb Trawler|72|72
+Manakin|37|37
+Combat Courier|63|62
+Myr Convert|78|76
+Voltaic Servant|62|61
+Citanul Flute|41|40
+Blinkmoth Nexus|86|84
+Cogwork Wrestler|17|17
+Myr Sire|21|21
+Spellskite|85|74
+Ornithopter of Paradise|84|72
+Ornithopter|81|73
+Phyrexian Metamorph|80|60
+Walking Ballista|78|72
+Shield Sphere|78|76
+Metalworker|77|75
+Phyrexian Walker|74|71
+Liberator, Urza's Battlethopter|72|67
+Hangarback Walker|69|66
+Hydroelectric Specimen|59|44
+Faerie Mastermind|55|38
+Memnite|54|50
+H.E.R.B.I.E., Lovable Robot|53|52|238
+Page, Loose Leaf|35|34|276
+K-9, Mark I|30|29
+Plague Myr|29|27
+Etherium Sculptor|18|0
+Ultron, Artificial Malevolence|17|15|242
+Myr Retriever|15|11
+Thassa's Oracle|13|1
+Urza, Lord High Artificer|12|4
+Fugitive Droid|12|10|324
+Dross Scorpion|12|11
+Karn, Argent Defender|11|11|150
+Hedron Crawler|11|10
+Aphetto Alchemist|10|7
+Emry, Lurker of the Loch|10|-2
+Hope of Ghirapur|7|6
+Soulless Jailer|7|5
+Arcbound Ravager|7|6
+Foundry Inspector|7|-8
+Forensic Gadgeteer|7|-3
+Scrap Trawler|6|3
+Chrome Dome|6|5|340
+The Reality Chip|5|-6
+Master Transmuter|5|1
+Myr Moonvessel|5|5
+Mental Misstep|87|80
+Pact of Negation|87|78
+Flusterstorm|86|77
+Force of Negation|86|71
+Swan Song|85|57
+Mindbreak Trap|82|76
+Sink into Stupor|80|57
+Into the Flood Maw|72|64
+Dramatic Reversal|71|53
+Misdirection|50|45
+Magic Damper|42|38|395
+An Offer You Can't Refuse|41|1
+Shore Up|39|33
+Pongify|38|-3
+Cyclonic Rift|38|8
+Tidal Bore|37|36
+Twiddle|34|31
+Whir of Invention|23|11
+Mystical Tutor|22|3
+Dream's Grip|21|18
+Mana Drain|20|-7
+Commandeer|18|12
+Borne Upon a Wind|16|11
+Resculpt|15|-1
+Rapid Hybridization|13|-22
+Octopus Form|12|8|369
+Spell Pierce|12|3
+Trickbind|11|10
+Counterspell|10|-56
+Muddle the Mixture|8|-6
+Chain of Vapor|8|4
+Dispel|8|0
+Brainstorm|5|-35
+Strix Serenade|5|-2
+Transmute Artifact|65|61
+Sea Gate Restoration|42|27
+Fabricate|19|-1
+Step Through|11|6
+Reshape|7|1
+Merchant Scroll|5|-3
+God-Pharaoh's Statue|86|84
+Thousand-Year Elixir|83|79
+Encroaching Mycosynth|82|79
+Sculpting Steel|82|75
+Sewer-veillance Cam|77|73|325
+Voltaic Key|76|70
+Staff of Domination|76|74
+Clock of Omens|75|73
+Simulacrum Synthesizer|71|65
+Repurposing Bay|68|64|422
+Manifold Key|63|56
+Lavaspur Boots|63|61
+Nexus of Becoming|59|58
+Agatha's Soul Cauldron|55|54
+Grafdigger's Cage|54|50
+Skateboard|49|48|325
+Damping Sphere|49|48
+Invasion Submersible|49|48|369
+Unwinding Clock|41|30
+Lightning Greaves|41|15
+Rings of Brighthearth|37|31
+Isochron Scepter|23|8
+Imposter Mech|23|19
+Krark-Clan Ironworks|21|19
+Torpor Orb|19|18
+Gerrard's Hourglass Pendant|19|18
+The Ten Rings|17|14|242
+Peter Parker's Camera|16|15|380
+Sensei's Divining Top|12|-2
+Mycosynth Lattice|11|8
+Vexing Bauble|9|7
+Darksteel Forge|8|4
+Myr Turbine|8|8
+Spine of Ish Sah|8|6
+Forsaken Monument|8|4
+Swiftfoot Boots|8|-19
+Mystic Forge|7|-3
+Rhystic Study|82|52
+Mind Over Matter|79|77
+Copy Artifact|31|28
+Mirrormade|13|7
+Power Artifact|6|4
+Tezzeret, Cruel Captain|61|55|392
+Tezzeret the Seeker|60|52
+Karn, the Great Creator|14|12
+Ancient Tomb|96|85
+Minamo, School at Water's Edge|95|81
+Urza's Saga|95|78
+Otawara, Soaring City|91|65
+Mishra's Factory|86|85
+Inkmoth Nexus|85|83
+Seat of the Synod|81|62
+City of Traitors|78|76
+Crystal Vein|76|74
+Hall of the Bandit Lord|74|73
+Mishra's Workshop|70|69
+Inventors' Fair|60|47
+Academy Ruins|48|28
+Saprazzan Skerry|38|35
+Cephalid Coliseum|26|17
+Emergence Zone|13|8
+Buried Ruin|10|-3
+Command Beacon|10|6
+Darksteel Citadel|8|-4
+Fomori Vault|8|4
+Svyelunite Temple|7|6
+Archway of Innovation|7|-4
+Sol Ring|99|15
+Mana Vault|98|88
+Mox Opal|96|86
+Lotus Petal|94|83
+Chromatic Orrery|91|89
+Chrome Mox|91|82
+Grim Monolith|88|82
+Mox Diamond|86|81
+Machine God's Effigy|65|62
+Arcane Signet|48|-17
+Basalt Monolith|30|20
+Liquimetal Torque|22|16
+Springleaf Drum|20|16
+Lion's Eye Diamond|17|16
+Jeweled Amulet|12|9
+Moonsnare Prototype|11|9
+Mox Amber|9|1
+Fellwar Stone|6|-13
+Gemstone Caverns|90|84
+Cavern of Souls|68|63
+Talon Gates of Madara|36|32
+Mirrex|33|32
+The Mycosynth Gardens|23|18
+Misty Rainforest|13|6
+Polluted Delta|13|5
+Flooded Strand|13|5
+Scalding Tarn|12|5
