@@ -1,7 +1,7 @@
 # name: Ians Erebos Apostles
-# bracket: 2
+# bracket: 3
 # plan: Shadowborn Apostle pile (any number allowed) without Thrumming Stone. Combo: Secret Salvage puts Apostles in the graveyard, Bloodline Bidding brings them back out.
-# key: Razaketh, the Foulblooded; Valgavoth, Terror Eater
+# key: Razaketh, the Foulblooded; Valgavoth, Terror Eater; Griselbrand
 Commander
 1 Erebos, God of the Dead
 
@@ -28,7 +28,7 @@ Deck
 1 Exsanguinate
 1 Extraplanar Lens
 1 Grave Pact
-1 Harvester of Souls
+1 Griselbrand
 1 Insatiable Avarice
 1 Jet Medallion
 1 Master of Dark Rites
