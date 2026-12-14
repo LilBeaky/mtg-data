@@ -34,7 +34,7 @@ Custom queries only when no tool answers; respect §7. Suggest folding useful on
 
 ## 3. Layout
 
-`scripts/` (code) · `fishpond/` (Forge-backed simulator; `fishpond/opponents/` holds opponent gauntlets) · `data/` (bulk data + `aliases.txt`, `goldfish_overrides.json`; `data/fishpond/` = saved runs, `data/explorer_cache/` = EDHREC responses, both gitignored) · `docs/` (index and plan status in `docs/README.md`) · `snapshots/` (EDHREC transcriptions) · `tests/` (edge-case test deck, goldfish and Fishpond fixtures, `goldfish_units.py`, `fishpond_units.py` + `smoke.py`; run `python3 tests/smoke.py` after changing any script, before pushing). Scripts pick the newest dated rulings/tags/rules files automatically.
+`scripts/` (code) · `fishpond/` (Forge-backed simulator; `fishpond/opponents/` holds opponent gauntlets) · `data/` (bulk data + `aliases.txt`, `goldfish_overrides.json`, `brackets.json` (§8); `data/fishpond/` = saved runs, `data/explorer_cache/` = EDHREC responses, both gitignored) · `docs/` (index and plan status in `docs/README.md`) · `snapshots/` (EDHREC transcriptions) · `tests/` (edge-case test deck, goldfish and Fishpond fixtures, `goldfish_units.py`, `fishpond_units.py` + `smoke.py`; run `python3 tests/smoke.py` after changing any script, before pushing). Scripts pick the newest dated rulings/tags/rules files automatically.
 
 ## 4. mtg.py and deck files
 
@@ -127,17 +127,28 @@ The user wants audits as thorough as the tooling allows. Every step exists becau
 
 ## 8. Bracket checks
 
-- Audit §1 automates: GC count vs allowance (B1–2: 0, B3: ≤3, B4–5: unlimited), 2-card combos, extra-turn cards, MLD regex flags.
-- Spellbook tag → bracket (Ruthless 4, Spicy/Powerful 3, Oddball/Core 2, Exhibition 1) is Spellbook's opinion; review, don't rule. Combos with "requires" need that generic piece present.
-- By hand: real MLD vs regex flag, extra-turn *chains*, whether a 2-card combo can fire before T6.
-- B3 forbids 2-card combos *before turn 6*; a late one can still be B3. Say so.
+Rules live in `data/brackets.json` (Dec 14, 2026 beta; edit it when WotC updates). Brackets: 1 Exhibition · 2 Battlecruiser · 3 Clash · 4 High-Power · 5 Unlimited (cEDH lives here).
+
+| | B1 | B2 | B3 | B4 | B5 |
+|---|---|---|---|---|---|
+| Game Changers | 0 | 0 | 0–3, none Permanent Fast Mana | 0–6, ≤3 Permanent Fast Mana | any |
+| Intentional extra turns | 0–1 | 0–1 | 0–1 | any | any |
+| 2-card combos (loop, lock or win) | no | no | no (any turn) | yes | yes |
+| Mass land denial | no | no | no | no | yes |
+
+All "unless agreed upon" at the table. Sol Ring is fine everywhere. A win off an opponent's cards that the deck didn't build toward doesn't break B1–3.
+- Permanent Fast Mana (PFM) is a subset of the Game Changers and not a Scryfall field: the list is in `brackets.json`; `mtg.py gc` marks it `[PFM]`.
+- Game Changer flags and Commander legality come from Scryfall via the daily refresh, which lags an announcement by hours to days. `brackets.json`'s `game_changers_add/remove` and `commander_unbanned/banned` are laid over the card data at load, so the scripts are right before Scryfall catches up. Clear them at the next announcement.
+- Audit §1 automates: GC and PFM counts vs allowance, 2-card combos, extra-turn cards, MLD regex flags. Suggestion lists (tutors.py, landbase.py, manasim.py) only offer GCs/PFM that fit the bracket.
+- Spellbook tag → bracket (Ruthless 4, Spicy/Powerful 3, Oddball/Core 2, Exhibition 1) is Spellbook's opinion and predates the Dec 2026 brackets; review, don't rule. Combos with "requires" need that generic piece present.
+- By hand: real MLD vs regex flag, repeated or chained extra turns, whether a 2-card combo is intentional.
 - When designing, run `combos` on key cards before finalizing.
 
 ## 9. EDHREC snapshots
 
 EDHREC is meta signal, never card truth. Sandbox can't reach it; use web tools.
 1. Reuse a snapshot under 30 days old (the fetch costs ~15–20K tokens).
-2. Match the deck's bracket: `/exhibition`, `/core`, `/upgraded`, `/optimized`, `/cedh`. Fall back to the all-decks page only if the bracket page has under ~200 decks. `web_fetch` refuses constructed URLs: `web_search` for the bracket page, or fetch the all-decks page first (its links then become fetchable).
+2. Match the deck's bracket: `/exhibition`, `/core`, `/upgraded`, `/optimized`, `/cedh` (EDHREC's pre-Dec-2026 names for B1–B5; until EDHREC re-buckets, `/optimized` mixes new B4 and B5 decks). Fall back to the all-decks page only if the bracket page has under ~200 decks. `web_fetch` refuses constructed URLs: `web_search` for the bracket page, or fetch the all-decks page first (its links then become fetchable).
 3. Fetch once; transcribe to `snapshots/<commander-slug>__<variant>__<YYYY-MM-DD>.txt`:
    ```
    # commander: Name   (partners/backgrounds joined with " + ")

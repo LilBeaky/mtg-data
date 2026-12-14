@@ -52,7 +52,7 @@ def checks():
                        "SINGLETON: 2x Snow", "COLOR IDENTITY: Pontiff", "COLOR IDENTITY: Phyrexian Infiltrator",
                        "partial match", "Traceback"]),
         dict(name="deck check (data)", data=True, cmd=S("mtg.py", "deck", DECK),
-             must=["BANNED: Mana Crypt", "Game Changers (3)", "Demonic Consultation + Thassa's Oracle"]),
+             must=["BANNED: Mana Crypt", "Game Changers (5)", "Permanent Fast Mana (1): Mox Diamond", "Demonic Consultation + Thassa's Oracle"]),
         # ---- commander rules on throwaway decks
         dict(name="bad partner pair", cmd=S("mtg.py", "deck", tmp_deck("pair_bad", ["Kraum, Ludevic's Opus", "Halsin, Emerald Archdruid"], "98 Island")),
              must=["COMMANDER PAIR"]),

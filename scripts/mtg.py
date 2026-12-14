@@ -161,7 +161,58 @@ def cards():
     global _cards
     if _cards is None:
         _cards = json.load(open(CARDS_FILE, encoding="utf-8"))
+        _apply_bracket_overlay(_cards)
     return _cards
+
+# ---------- brackets (data/brackets.json) ----------
+BRACKETS_FILE = os.path.join(DATA_DIR, "brackets.json")
+_brackets = None
+def bracket_rules():
+    """Bracket limits and official lists; None-valued limits mean unlimited."""
+    global _brackets
+    if _brackets is None:
+        try:
+            _brackets = json.load(open(BRACKETS_FILE, encoding="utf-8"))
+        except (OSError, ValueError):
+            _brackets = {}
+    return _brackets
+
+def bracket_limit(key, bracket):
+    """e.g. bracket_limit('game_changers_allowed', 3) -> 3; None = unlimited or unknown bracket."""
+    if not bracket: return None
+    return (bracket_rules().get(key) or {}).get(str(int(bracket)))
+
+def bracket_name(bracket):
+    return (bracket_rules().get("names") or {}).get(str(int(bracket)), "") if bracket else ""
+
+def is_pfm(c):
+    """Permanent Fast Mana category (not a Scryfall field; listed in brackets.json)."""
+    return c.get("name") in set(bracket_rules().get("permanent_fast_mana", []))
+
+def gc_room(bracket, deck_cards):
+    """Returns ok(card): may a card be suggested for a deck at this bracket without breaking the Game Changer or
+    Permanent Fast Mana allowance? Non-GCs always pass; no bracket = no limit."""
+    gc = sum(1 for c in deck_cards if c.get("game_changer"))
+    pf = sum(1 for c in deck_cards if c.get("game_changer") and is_pfm(c))
+    ga, pa = bracket_limit("game_changers_allowed", bracket), bracket_limit("permanent_fast_mana_allowed", bracket)
+    def ok(c):
+        if not c.get("game_changer") or not bracket: return True
+        if ga is not None and gc >= ga: return False
+        return not (is_pfm(c) and pa is not None and pf >= pa)
+    return ok
+
+def _apply_bracket_overlay(cs):
+    # An announcement counts before Scryfall's bulk data catches up; a no-op once it has.
+    b = bracket_rules()
+    add, rem = set(b.get("game_changers_add", [])), set(b.get("game_changers_remove", []))
+    unban, ban = set(b.get("commander_unbanned", [])), set(b.get("commander_banned", []))
+    if not (add or rem or unban or ban): return
+    for c in cs:
+        n = c.get("name")
+        if n in add: c["game_changer"] = True
+        elif n in rem: c.pop("game_changer", None)
+        if n in unban or n in ban:
+            c.setdefault("legalities", {})["commander"] = "banned" if n in ban else "legal"
 
 def legal(c):
     return (c.get("legalities") or {}).get("commander", "?")
@@ -430,6 +481,8 @@ TAG_SPLIT_RX = re.compile(r"\s+#(?=\S)")
 # ("bracket: 3 (high)", "plan: ...", "pets: ..."). parse_deck skips both; parse_deck_meta reads them.
 META_RX = re.compile(r"^#\s*([A-Za-z_]+)\s*:\s*(.*?)\s*$")
 BARE_META_RX = re.compile(r"^(bracket|plan|pets?|notes?|target|budget)\s*:\s*(.*?)\s*$", re.I)
+# EDHREC page slugs, still the pre-Dec-2026 names (Battlecruiser = core, Clash = upgraded, High-Power = optimized,
+# Unlimited = cedh). Old "optimized" decks were unrestricted, so many now sit in B5: treat that page as a loose match.
 BRACKET_VARIANT = {1: "exhibition", 2: "core", 3: "upgraded", 4: "optimized", 5: "cedh"}
 
 def split_tags(s):
@@ -635,7 +688,9 @@ def cmd_deck(args):
               + (f" — {'; '.join(comp_notes)}" if comp_notes else ""))
     print(f"lands: {lands} | nonland: {nl} | avg MV (nonland): {avg:.2f}")
     print("curve: " + "  ".join(f"{k}:{v}" for k, v in sorted(curve.items())))
-    print(f"Game Changers ({len(gcs)}): {', '.join(gcs) or 'none'}")
+    pfm = [n for n in gcs if n in set(bracket_rules().get("permanent_fast_mana", []))]
+    print(f"Game Changers ({len(gcs)}): {', '.join(gcs) or 'none'}"
+          + (f" | Permanent Fast Mana ({len(pfm)}): {', '.join(pfm)}" if pfm else ""))
     print("problems: " + ("none" if not problems else ""))
     for p in problems: print("  - " + p)
     deck_cost(found, cmd_names, comp_cards, meta)
@@ -831,8 +886,9 @@ def cmd_near(args):
 
 def cmd_gc(args):
     g = sorted((c for c in cards() if c.get("game_changer")), key=lambda c: c["name"])
-    print(f"{len(g)} Game Changers")
-    print("; ".join(c["name"] for c in g))
+    print(f"{len(g)} Game Changers (brackets.json updated {bracket_rules().get('updated', '?')})")
+    print("; ".join(c["name"] + (" [PFM]" if is_pfm(c) else "") for c in g))
+    print("[PFM] = Permanent Fast Mana: none at B3, at most 3 at B4 (data/brackets.json)")
 
 def cmd_rule(args):
     txt = open(RULES_FILE, encoding="utf-8-sig").read().splitlines()

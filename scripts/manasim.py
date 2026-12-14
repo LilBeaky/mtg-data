@@ -555,7 +555,6 @@ def simulate_many(path, commander, on_play, trials, turns, seed, specs, deck=Non
 
 # ---------------------------------------------------------------- land or ramp: what the next slot should be
 CAND_RX = None
-GC_ALLOW = {1: 0, 2: 0, 3: 3}                       # as audit.py
 
 def ramp_candidates(deck, bracket=None, max_price=None, limit=30):
     """Ramp cards that could take one slot: legal, in the colors, not in the deck, MV <= 3 (cost reducers that
@@ -570,8 +569,8 @@ def ramp_candidates(deck, bracket=None, max_price=None, limit=30):
                                     r"lands? (?:from your hand|onto the battlefield)|mana", re.I)
     N, lib, cmdrs, anyc, keys = deck
     in_deck = {c["name"] for q, c, k in lib} | {c["name"] for c, k in cmdrs}
-    deck_gc = sum(1 for q, c, k in lib if c.get("game_changer")) + sum(1 for c, k in cmdrs if c.get("game_changer"))
-    gc_ok = bracket is None or bracket >= 4 or deck_gc < GC_ALLOW.get(bracket, 0)
+    gc_fits = mtg.gc_room(bracket, [c for q, c, k in lib] + [c for c, k in cmdrs])
+    gc_ok = gc_fits({"game_changer": True, "name": ""})          # room for one more (non-PFM) Game Changer
     cmd_ks = [k for c, k in cmdrs]
     snap = _snapshot_incl(cmdrs, bracket)
     pool, partial = [], 0
@@ -580,7 +579,7 @@ def ramp_candidates(deck, bracket=None, max_price=None, limit=30):
         if not set(c.get("color_identity") or []) <= set(anyc): continue
         mv = int(c.get("cmc") or 0)
         if mv > 4 or not CAND_RX.search(mtg.text_of(c)): continue
-        if c.get("game_changer") and not gc_ok: continue
+        if not gc_fits(c): continue
         if max_price is not None and (mtg.price(c) is None or mtg.price(c) > max_price): continue
         try: k = gf.compile_card(c, anyc)
         except Exception: continue

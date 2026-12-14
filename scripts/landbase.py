@@ -140,13 +140,14 @@ def candidates(deck_names, anyc, land_k, basics_k, max_price, bracket):
     """Plain mana lands not in the deck that make at least one of the deck's colors, one per (colors, tapped)
     profile: the cheapest (the model can't tell lands of one profile apart). Basics are always available."""
     pool = {}
+    gc_fits = mtg.gc_room(bracket, [c for c in (mtg.find(n)[0] for n in deck_names) if c])
     for c in mtg.cards():
         if c["name"] in deck_names or not is_land(c) or mtg.legal(c) != "legal": continue
         if not set(c.get("color_identity", [])) <= anyc: continue
         if "Snow" in c.get("type_line", "") and "Basic" in c.get("type_line", ""): continue
         pm = set(c.get("produced_mana") or [])
         if pm and not (pm & anyc) and "earch" not in mtg.text_of(c): continue
-        if c.get("game_changer") and (bracket or 5) <= 3: continue
+        if not gc_fits(c): continue
         if max_price is not None and (mtg.price(c) is None or mtg.price(c) > max_price): continue
         if is_utility(c): continue                  # conditional colors, filters, restrictions: not plain fixing
         k = gf.compile_card(c, anyc)

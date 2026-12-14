@@ -23,7 +23,7 @@ OPTIONS
   --no-tutors          skip section 4c (tutors.py; the played games take a few minutes)
 
 SECTIONS
-  1 Legality & bracket  mtg.py deck + GC allowance, 2-card combos, extra-turn / MLD flags,
+  1 Legality & bracket  mtg.py deck + GC allowance, 2-card combos, Permanent Fast Mana, extra-turn / MLD flags,
                         combos one card away (top 5; full list: mtg.py near DECK)
   2 Mana base           lands, tapped lands, MDFCs, ramp, opening-hand odds, landbase.py's land
                         count and swap plan (summary), colors: sources
@@ -65,7 +65,6 @@ from categories import CATEGORIES, STRICT, AUDIT_ROLES, USER_SYNONYMS
 
 SENSITIVE_PTS = 15
 STALE_DAYS = 30
-GC_ALLOW = {1: 0, 2: 0, 3: 3}
 MLD_RX = re.compile(
     r"(destroy|exile)s? all [\w, ]*?lands\b|sacrifices? (all|half|x|that many) (of their |nonbasic )?lands"
     r"|lands (don't|do not) untap|can't untap more than|each (player|opponent) sacrifices .{0,25}lands", re.I)
@@ -436,18 +435,24 @@ def main():
     xturn = sorted(oset["extra_turns"])
     mld = sorted(n for q, n, c, t in lib if MLD_RX.search(mtg.text_of(c)))
     if bracket:
-        allow = GC_ALLOW.get(bracket)
+        allow = mtg.bracket_limit("game_changers_allowed", bracket)
+        pfm = [n for n in gcs if mtg.is_pfm({"name": n})]
+        pallow = mtg.bracket_limit("permanent_fast_mana_allowed", bracket)
         gc_v = "unlimited" if allow is None else ("OK" if len(gcs) <= allow else f"OVER by {len(gcs) - allow}")
-        print(f"  bracket target {bracket}: Game Changers {len(gcs)}/{'∞' if allow is None else allow} — {gc_v}")
-        if bracket <= 2 and two:
-            print(f"  ⚠ {len(two)} two-card combo(s) — not allowed at B{bracket}")
-        elif bracket == 3 and two:
-            print(f"  ⚠ {len(two)} two-card combo(s) — B3 allows them only if they can't win before T6; confirm")
+        print(f"  bracket target {bracket} ({mtg.bracket_name(bracket)}): Game Changers {len(gcs)}/{'∞' if allow is None else allow} — {gc_v}")
+        if pfm or (pallow is not None and allow):
+            pv = "unlimited" if pallow is None else ("OK" if len(pfm) <= pallow else f"OVER by {len(pfm) - pallow}")
+            print(f"  Permanent Fast Mana {len(pfm)}/{'∞' if pallow is None else pallow} — {pv}"
+                  + (f": {'; '.join(pfm)}" if pfm else ""))
+        if two and not (mtg.bracket_rules().get("two_card_combos_allowed") or {}).get(str(bracket), True):
+            print(f"  ⚠ {len(two)} two-card combo(s) that loop, lock or win — not allowed at B{bracket} (any turn); "
+                  "an accidental one off an opponent's cards doesn't count")
         if xturn:
-            rule = "B1 allows none" if bracket == 1 else "no chaining at B2–3" if bracket <= 3 else "fine at B4+"
+            xa = mtg.bracket_limit("intentional_extra_turns_allowed", bracket)
+            rule = "fine at this bracket" if xa is None else f"B{bracket} allows {xa} intentional extra turn per game, no chaining"
             print(f"  extra-turn cards ({rule}): {'; '.join(xturn)}")
-        if mld and bracket <= 3:
-            print(f"  ⚠ possible MLD (B1–3 allow none) — review: {'; '.join(mld)}")
+        if mld and not (mtg.bracket_rules().get("mass_land_denial_allowed") or {}).get(str(bracket), True):
+            print(f"  ⚠ possible MLD (none allowed at B{bracket}; B5 only) — review: {'; '.join(mld)}")
     else:
         print(f"  no target bracket (add 'bracket: N' to the list or pass --bracket) — "
               f"GCs {len(gcs)}, two-card combos {len(two)}, extra turns {len(xturn)}, MLD flags {len(mld)}")
@@ -681,7 +686,7 @@ def main():
     elif not any_user:
         print("  - Role counts come from oracle tags. Skim each role's card list for cards that don't fill "
               "that role in THIS deck; re-run with --k if any are off")
-    print("  - Bracket items no script sees: chained extra turns, whether 2-card combos can fire before T6, "
+    print("  - Bracket items no script sees: chained or repeated extra turns, whether a 2-card combo is intentional "
           "and 'requires' pieces on listed combos")
     rules_date = re.search(r"(\d{8})", os.path.basename(mtg.RULES_FILE or ""))
     print(f"  - Comprehensive Rules file is dated {rules_date.group(1) if rules_date else '?'} — "

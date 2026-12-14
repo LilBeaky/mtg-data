@@ -224,7 +224,7 @@ def section_combos(c, allowed, lim, out):
     two = [v for v in hits if len(v["cards"]) == 2 and not v.get("templates")]
     if two:
         two.sort(key=lambda v: -(v.get("pop") or 0))
-        out.append(f"  2-card combos, no generic piece ({len(two)}; bracket 3 forbids them before turn 6):")
+        out.append(f"  2-card combos, no generic piece ({len(two)}; brackets 1-3 forbid them):")
         for v in two[:lim]: out.append("    " + combo_short(v))
     hits.sort(key=lambda v: -(v.get("pop") or 0))
     out.append("  most played:")

@@ -721,7 +721,6 @@ def played_runs(path, commander, on_play, turns, yours, inferred, packages, lib_
     return runs[0], dict(zip(lib_tutors, runs[1:]))
 
 
-GC_ALLOW = {1: 0, 2: 0, 3: 3}                     # Game Changers allowed by bracket (as audit.py)
 
 def tutor_candidates(d, keys, yours, bracket=None, max_price=None, limit=16):
     """Tutors from the whole pool (tutor_index.py) that could join this deck: in its colors, legal, not in it, Game
@@ -735,12 +734,12 @@ def tutor_candidates(d, keys, yours, bracket=None, max_price=None, limit=16):
     ci = set().union(*((c.get("color_identity") or []) for c in d.cmdrs)) if d.cmdrs else \
         set().union(*((d.card[n].get("color_identity") or []) for n in d.lib_names))
     in_deck = d.lib_names | d.cmd_names
-    deck_gc = sum(1 for n in in_deck if d.card[n].get("game_changer"))
-    gc_ok = bracket is None or bracket >= 4 or deck_gc < GC_ALLOW.get(bracket, 0)
+    gc_fits = mtg.gc_room(bracket, [d.card[n] for n in in_deck])
+    gc_ok = gc_fits({"game_changer": True, "name": ""})          # room for one more (non-PFM) Game Changer
     pool = []
     for c, ts in ti.index():
         if c["name"] in in_deck or not set(c.get("color_identity") or []) <= ci: continue
-        if c.get("game_changer") and not gc_ok: continue
+        if not gc_fits(c): continue
         if max_price is not None and (mtg.price(c) is None or mtg.price(c) > max_price): continue
         if ti.land_only(ts) or "land" in type_parts(c)[1]: continue      # lands are land-swap territory (landbase.py)
         best, reached = None, []

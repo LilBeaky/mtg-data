@@ -1,0 +1,26 @@
+{
+  "_doc": "Commander Brackets rules and the official Game Changer / Permanent Fast Mana lists. Read by mtg.py (bracket_rules(), and the card overlay in cards()), audit.py, tutors.py, landbase.py. Edit this file when WotC updates the brackets. See USE_INSTRUCTIONS section 8.",
+  "updated": "2026-12-14",
+  "sources": [
+    "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+    "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026"
+  ],
+  "names": {"1": "Exhibition", "2": "Battlecruiser", "3": "Clash", "4": "High-Power", "5": "Unlimited"},
+  "game_changers_allowed": {"1": 0, "2": 0, "3": 3, "4": 6, "5": null},
+  "permanent_fast_mana_allowed": {"1": 0, "2": 0, "3": 0, "4": 3, "5": null},
+  "intentional_extra_turns_allowed": {"1": 1, "2": 1, "3": 1, "4": null, "5": null},
+  "two_card_combos_allowed": {"1": false, "2": false, "3": false, "4": true, "5": true},
+  "mass_land_denial_allowed": {"1": false, "2": false, "3": false, "4": false, "5": true},
+  "permanent_fast_mana": [
+    "Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond",
+    "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Serra's Sanctum"
+  ],
+  "_overlay_doc": "Applied on top of Scryfall's data when cards load, so an announcement counts before Scryfall's bulk export catches up (it lags hours to days). Once Scryfall agrees these are no-ops; clear them at the next announcement.",
+  "game_changers_add": [
+    "Griselbrand", "Sylvan Primordial", "Entomb", "Demonic Consultation", "Tainted Pact", "Displacer Kitten",
+    "Mana Drain", "Mox Opal", "Mox Amber", "Gemstone Caverns"
+  ],
+  "game_changers_remove": ["Biorhythm", "Coalition Victory", "Consecrated Sphinx", "Panoptic Mirror"],
+  "commander_unbanned": ["Griselbrand", "Sylvan Primordial"],
+  "commander_banned": []
+}
