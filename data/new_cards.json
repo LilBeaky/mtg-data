@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-18",
- "since": "2026-07-21",
+ "checked": "2026-12-19",
+ "since": "2026-07-22",
  "note": "First printings (paper) per set, card -> date first seen. Written by scripts/setreview.py check in the daily refresh; reviews are recorded in decks/set_reviews.txt.",
  "sets": {
   "sld": {
@@ -10,6 +10,7 @@
    "cards": {
     "Baron Vladimir Harkonnen": "2026-12-05",
     "Chani, Blade of Sietch Tabr": "2026-12-05",
+    "Idolized": "2026-12-19",
     "Mohiam, Imperial Truthsayer": "2026-12-05",
     "Muad'Dib, Prophet Foretold": "2026-12-05",
     "Padishah Emperor Shaddam IV": "2026-12-05",
@@ -1111,8 +1112,7 @@
    "type": "funny",
    "released": "2026-12-14",
    "cards": {
-    "Feldon's Candy Cane": "2026-12-15",
-    "Heroes of Bloomburrow": "2026-12-15"
+    "Feldon's Candy Cane": "2026-12-15"
    }
   },
   "nac": {
