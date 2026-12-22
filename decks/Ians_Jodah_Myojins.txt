@@ -2,7 +2,7 @@
 # plan: Jodah makes every Myojin cost WUBRG. Cast them from hand to keep the counter, re-arm with proliferate and counter doublers. Tutors find the right Myojin.
 # pets: Myojin of Night's Reach
 # package: Myojin = ^Myojin of
-# notes: Ian's current list 2026-12-22 (second paste). Mana base to be reworked by Ian, target 39 lands.
+# notes: Ian's Jodah Myojins, 2026-12-22 (third paste). Mana base being reworked, target 39 lands.
 Commander
 1 Jodah, Archmage Eternal
 
@@ -10,6 +10,8 @@ Deck
 1 All Suns' Dawn
 1 Arcane Sanctum
 1 Arcane Signet
+1 Archetype of Endurance
+1 Atomize #proliferate
 1 Birds of Paradise
 1 Cascading Cataracts
 1 Chromatic Lantern
@@ -18,7 +20,6 @@ Deck
 1 Contagion Clasp #proliferate
 1 Crumbling Necropolis
 1 Crystal Quarry
-1 Darksteel Plate
 1 Drown in Ichor #proliferate
 1 Eladamri's Call #tutor
 1 Evolution Sage #proliferate
@@ -34,6 +35,7 @@ Deck
 1 Gamble #tutor
 1 Great Hall of the Citadel
 1 Ignoble Hierarch
+1 In Garruk's Wake
 1 Inexorable Tide #proliferate
 1 Insight Engine #draw
 3 Island
@@ -69,16 +71,15 @@ Deck
 1 Rampant Growth
 1 Reki, the History of Kamigawa #draw
 1 Relic of Legends
+1 Reshape the Earth
 1 Rhystic Study #draw
 1 Rishkar's Expertise #draw
 1 Ruinous Ultimatum
 1 Sakura-Tribe Elder
 1 Sandsteppe Citadel
 1 Seaside Citadel
-1 Sol Ring
 1 Staff of Compleation #proliferate #draw
 1 Swamp
-1 Swiftfoot Boots
 1 Tekuthal, Inquiry Dominus
 1 Temple of Abandon
 1 Temple of Deceit
@@ -91,7 +92,6 @@ Deck
 1 Temple of Silence
 1 Temple of Triumph
 1 The World Tree
-1 Three Visits
 1 Time of Need #tutor
 1 Timeless Lotus
 1 Up the Beanstalk #draw
