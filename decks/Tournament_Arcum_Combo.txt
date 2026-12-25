@@ -1,0 +1,111 @@
+# bracket: 5
+# plan: Tournament-winning cEDH Arcum Dagsson; someone else's list, saved as played for reference. Arcum turns cheap artifact creatures into noncreature artifacts from the library until an infinite is assembled. Infinite mana goes into Staff of Domination to draw the deck, then Walking Ballista kills.
+# key: Chromatic Orrery; Filigree Sages; Staff of Domination; Metalworker; Walking Ballista; Mind Over Matter; The One Ring; Encroaching Mycosynth; Rings of Brighthearth
+# package: Sages combo = Chromatic Orrery + Filigree Sages
+# package: Metalworker combo = Metalworker + Staff of Domination
+# package: Ring combo = Mind Over Matter + The One Ring
+# notes: Video breakdown (45 min): https://youtu.be/_4hlYTGyyck
+Commander
+1 Arcum Dagsson
+Deck
+1 Academy Ruins
+1 Agatha's Soul Cauldron
+1 Ancient Tomb
+1 Arcane Signet
+1 Blinkmoth Nexus
+1 Cavern of Souls
+1 Chromatic Orrery
+1 Chrome Mox
+1 City of Traitors
+1 Clock of Omens
+1 Corridor Monitor
+1 Crashing Drawbridge
+1 Damping Sphere
+1 Deep Space 9
+1 Encroaching Mycosynth
+1 Faerie Mastermind
+1 Fierce Guardianship
+1 Filigree Sages
+1 Flooded Strand
+1 Flusterstorm
+1 Force of Negation
+1 Force of Will
+1 Gemstone Caverns
+1 God-Pharaoh's Statue
+1 Grafdigger's Cage
+1 Grim Monolith
+1 H.E.R.B.I.E., Lovable Robot
+1 Hall of the Bandit Lord
+1 Hangarback Walker
+1 Inkmoth Nexus
+1 Into the Flood Maw
+1 Invasion Submersible
+1 Inventors' Fair
+8 Island
+1 Karn, Argent Defender
+1 Lavaspur Boots
+1 Liberator, Urza's Battlethopter
+1 Lightning Greaves
+1 Lotus Petal
+1 Machine God's Effigy
+1 Mana Vault
+1 Marvin, Murderous Mimic
+1 Memnite
+1 Mental Misstep
+1 Metalworker
+1 Minamo, School at Water's Edge
+1 Mind Over Matter
+1 Mindbreak Trap
+1 Mirrormade
+1 Misdirection
+1 Mishra's Factory
+1 Mishra's Workshop
+1 Misty Rainforest
+1 Mox Diamond
+1 Mox Opal
+1 Myr Convert
+1 Mystic Remora
+1 Nexus of Becoming
+1 Ornithopter
+1 Ornithopter of Paradise
+1 Otawara, Soaring City
+1 Pact of Negation
+1 Page, Loose Leaf
+1 Phyrexian Metamorph
+1 Phyrexian Walker
+1 Polluted Delta
+1 Portal to Phyrexia
+1 Rhystic Study
+1 Rings of Brighthearth
+1 Scalding Tarn
+1 Sculpting Steel
+1 Seat of the Synod
+1 Sewer-veillance Cam
+1 Shield Sphere
+1 Silver Myr
+1 Simulacrum Synthesizer
+1 Sink into Stupor
+1 Skateboard
+1 Snapback
+1 Sol Ring
+1 Spellskite
+1 Staff of Domination
+1 Swan Song
+1 The One Ring
+1 Thousand-Year Elixir
+1 Tomb Trawler
+1 Transmute Artifact
+1 Unwinding Clock
+1 Urza's Saga
+1 Voltaic Key
+1 Voltaic Servant
+1 Walking Ballista
+Sideboard
+1 Commandeer
+1 Crystal Vein
+1 Daze
+1 Dramatic Reversal
+1 Gerrard's Hourglass Pendant
+1 Krark-Clan Ironworks
+1 Night Scythe
+1 Springleaf Drum
