@@ -1,25 +1,8 @@
 {
- "checked": "2026-12-24",
- "since": "2026-07-27",
+ "checked": "2026-12-25",
+ "since": "2026-07-28",
  "note": "First printings (paper) per set, card -> date first seen. Written by scripts/setreview.py check in the daily refresh; reviews are recorded in decks/set_reviews.txt.",
  "sets": {
-  "sld": {
-   "name": "Secret Lair Drop",
-   "type": "box",
-   "released": "2026-07-27",
-   "cards": {
-    "Baron Vladimir Harkonnen": "2026-12-05",
-    "Chani, Blade of Sietch Tabr": "2026-12-05",
-    "Mohiam, Imperial Truthsayer": "2026-12-05",
-    "Muad'Dib, Prophet Foretold": "2026-12-05",
-    "Padishah Emperor Shaddam IV": "2026-12-05",
-    "Paul Atreides, Ducal Heir": "2026-12-05",
-    "Princess Irulan Corrino": "2026-12-05",
-    "Reverend Mother Jessica": "2026-12-05",
-    "Shai-Hulud": "2026-12-05",
-    "Stardew Valley": "2026-12-05"
-   }
-  },
   "hob": {
    "name": "The Hobbit",
    "type": "expansion",
@@ -1098,6 +1081,22 @@
     "Zero, Incorporeal Sensate": "2026-12-05"
    }
   },
+  "sld": {
+   "name": "Secret Lair Drop",
+   "type": "box",
+   "released": "2026-11-30",
+   "cards": {
+    "Baron Vladimir Harkonnen": "2026-12-05",
+    "Chani, Blade of Sietch Tabr": "2026-12-05",
+    "Mohiam, Imperial Truthsayer": "2026-12-05",
+    "Muad'Dib, Prophet Foretold": "2026-12-05",
+    "Padishah Emperor Shaddam IV": "2026-12-05",
+    "Paul Atreides, Ducal Heir": "2026-12-05",
+    "Princess Irulan Corrino": "2026-12-05",
+    "Reverend Mother Jessica": "2026-12-05",
+    "Shai-Hulud": "2026-12-05"
+   }
+  },
   "slp": {
    "name": "Secret Lair Promo",
    "type": "promo",
@@ -1112,6 +1111,15 @@
    "released": "2026-12-14",
    "cards": {
     "Feldon's Candy Cane": "2026-12-15"
+   }
+  },
+  "pwcs": {
+   "name": "Planeswalker Championship Promos",
+   "type": "promo",
+   "released": "2027-01-01",
+   "cards": {
+    "Consult the Star Charts": "2026-12-25",
+    "Seam Rip": "2026-12-25"
    }
   },
   "nac": {
