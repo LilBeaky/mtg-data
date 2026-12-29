@@ -1,0 +1,276 @@
+# commander: Klauth, Unrivaled Ancient
+# variant: upgraded
+# url: https://edhrec.com/commanders/klauth-unrivaled-ancient/bracket-3
+# decks: 246
+# fetched: 2026-12-29
+Brazen Bluff|4.0|3|50
+Q Continuum|2.0|1|49
+Hit It!|1.8|-1|55
+Quark's Bar|1.8|1|55
+Garruk's Uprising|78.0|38
+Rhythm of the Wild|69.9|33
+Cultivate|63.4|16
+Return of the Wildspeaker|63.0|37
+Jeska's Will|59.8|43
+Rishkar's Expertise|59.3|37
+Beast Within|57.7|6
+Atarka, World Render|55.7|53
+Dragonborn Champion|55.3|50
+Heroic Intervention|55.3|16
+Dragonstorm|12.2|12
+Stormscale Scion|17.9|17|234
+Knollspine Dragon|18.7|18
+Parapet Thrasher|15.4|15|227
+Opportunistic Dragon|8.5|8
+Leyline Tyrant|18.7|18
+Thundermane Dragon|18.5|18|227
+Crucible of the Spirit Dragon|18.3|17
+Lathliss, Dragon Queen|47.6|45
+Bogardan Hellkite|5.3|5
+Savage Ventmaw|52.4|43
+Dragonspeaker Shaman|51.6|48
+Terror of the Peaks|51.6|45
+Goblin Anarchomancer|50.0|7
+Scourge of Valkas|47.2|44
+Birds of Paradise|45.5|16
+Goldspan Dragon|43.1|37
+Dragonlord's Servant|42.7|40
+Utvara Hellkite|40.2|38
+Scourge of the Throne|40.2|36
+Thrakkus the Butcher|40.2|38
+Balefire Dragon|38.2|35
+Old Gnawbone|38.2|31
+Fanatic of Rhonas|37.8|20
+Goreclaw, Terror of Qal Sisma|36.6|22
+Xenagos, God of Revels|36.2|22
+Twinflame Tyrant|34.1|29
+Llanowar Elves|32.9|0
+Drakuseth, Maw of Flames|32.1|26
+Wrathful Red Dragon|31.7|30
+Elvish Mystic|30.1|5
+Wulfgar of Icewind Dale|29.3|25
+Dragonhawk, Fate's Tempest|28.0|25
+Ancient Copper Dragon|26.4|22
+Delighted Halfling|25.6|11
+Ancient Bronze Dragon|24.8|22
+Beast Whisperer|24.4|9
+Thunderbreak Regent|24.4|22
+Selvala, Heart of the Wilds|24.0|13
+Dragonmaster Outcast|23.6|20
+Earthquake Dragon|22.8|21
+Hellkite Tyrant|22.0|16
+Hellkite Courser|20.7|17
+Sakura-Tribe Elder|20.7|-2
+Bonehoard Dracosaur|20.3|18
+Ganax, Astral Hunter|18.3|17
+Shivan Devastator|17.9|16
+Scaled Nurturer|17.5|16
+Zopandrel, Hunger Dominus|17.5|10
+Skyline Despot|17.5|16
+Gwenna, Eyes of Gaea|17.1|13
+Cavern-Hoard Dragon|17.1|15
+Fyndhorn Elves|16.7|2
+Inferno of the Star Mounts|15.9|15
+Moraug, Fury of Akoum|14.6|5
+Terror of Mount Velus|14.6|14
+Roaming Throne|14.2|6
+Hellkite Charger|14.2|10
+Bloomvine Regent|13.9|12|230
+Karlach, Fury of Avernus|13.8|8
+Klauth's Will|48.8|46
+Chaos Warp|46.3|5
+Worldly Tutor|38.6|25
+Hunter's Insight|27.6|17
+Deflecting Swat|23.2|4
+Kindred Summons|21.1|20
+Bolt Bend|19.9|11
+Smuggler's Surprise|19.1|16
+Sarkhan's Triumph|18.3|17
+Return to Nature|17.5|9
+Savage Beating|17.5|15
+Comet Storm|17.1|13
+Magmaquake|17.1|15
+Great Train Heist|15.4|11
+Valakut Awakening // Valakut Stoneforge|14.2|9
+Spit Flame|13.0|11
+Tamiyo's Safekeeping|12.6|-2
+Tibalt's Trickery|11.4|6
+Entish Restoration|11.4|1
+Tyvar's Stand|11.0|0
+Nature's Claim|11.0|-1
+Krosan Grip|9.8|2
+Seething Song|9.8|3
+Untimely Malfunction|8.5|-3
+Big Score|7.7|-3
+Redirect Lightning|7.5|0|187
+Chord of Calling|7.3|3
+Harrow|7.3|-4
+Snakeskin Veil|6.9|-5
+Collective Resistance|6.9|-4
+Thrill of Possibility|6.5|1
+Veil of Summer|5.7|-2
+Commune with Lava|5.7|4
+Archdruid's Charm|5.3|-1
+Flashback|5.1|4|136
+Nature's Lore|52.0|14
+Blasphemous Act|46.7|2
+Three Visits|46.3|18
+Rampant Growth|43.9|2
+Kodama's Reach|42.3|12
+Farseek|38.2|6
+Crackle with Power|29.7|26
+Relentless Assault|26.0|22
+Vandalblast|24.8|6
+Shamanic Revelation|24.4|12
+Last March of the Ents|24.0|20
+Skyshroud Claim|22.0|11
+Full Throttle|19.5|15|241
+Explore|18.7|3
+Decimate|18.3|-3
+Harmonize|17.5|2
+Genesis Wave|17.1|13
+Bala Ged Recovery // Bala Ged Sanctuary|15.0|5
+Stump Stomp // Burnwillow Clearing|15.0|-2
+Jaya's Immolating Inferno|15.0|12
+Finale of Devastation|14.2|7
+Nature's Rhythm|13.2|9|227
+Mana Geyser|12.2|9
+Gamble|11.0|3
+World at War|10.2|9
+Chain Reaction|10.2|2
+Majestic Genesis|9.8|9
+Bridgeworks Battle // Tanglespan Bridgeworks|9.3|-1
+Natural Order|8.9|6
+Traverse the Outlands|8.5|5
+Green Sun's Zenith|8.1|3
+Overpowering Attack|8.1|6
+Hull Breach|7.3|-1
+Overwhelming Stampede|7.3|0
+Escape to the Wilds|6.9|1
+Chandra's Ignition|6.9|-5
+Shared Roots|6.6|-2|166
+Seize the Day|6.5|3
+Faithless Looting|6.5|0
+Turntimber Symbiosis // Turntimber, Serpentine Wood|6.5|4
+Shatterskull Smashing // Shatterskull, the Hammer Pass|6.5|4
+Migration Path|6.5|2
+Tooth and Nail|6.1|4
+Soul's Majesty|6.1|4
+Earthquake|6.1|5
+Banefire|5.7|4
+Fury of the Horde|5.7|4
+Season of Gathering|5.3|1
+The Great Henge|32.1|18
+Lightning Greaves|26.8|5
+Swiftfoot Boots|24.4|-8
+Urza's Incubator|22.4|21
+Herald's Horn|16.3|12
+Ruby Medallion|13.0|9
+Monster Manual|12.2|10
+The One Ring|10.2|4
+Emerald Medallion|10.2|5
+The Fire Crystal|7.3|2|206
+Doors of Durin|6.1|2
+Dragon Tempest|46.7|43
+Elemental Bond|37.0|26
+Unnatural Growth|29.3|5
+Up the Beanstalk|25.6|20
+Guardian Project|21.1|9
+Warstorm Surge|18.3|6
+Sylvan Library|18.3|7
+Wild Growth|17.1|1
+Colossal Majesty|17.1|10
+Dracogenesis|16.1|15|230
+Encroaching Dragonstorm|14.8|11|230
+Crucible of Fire|13.4|11
+Breaching Dragonstorm|12.7|12|228
+Utopia Sprawl|12.6|0
+Tribute to the World Tree|12.6|5
+Greater Good|12.6|3
+Shadow in the Warp|11.8|8
+Fires of Yavimaya|11.4|5
+Frontier Siege|10.6|7
+Defense of the Heart|10.6|7
+Gratuitous Violence|8.9|-1
+Asceticism|8.5|2
+Rising of the Day|8.1|4
+Sneak Attack|6.5|5
+Fiery Emancipation|5.7|-2
+Outpost Siege|5.7|2
+Exploration|5.3|-3
+Invasion of Ikoria // Zilortha, Apex of Ikoria|8.1|5
+Domri, Anarch of Bolas|8.9|-1
+Sarkhan, Fireblood|8.1|8
+Mosswort Bridge|41.5|16
+Kessig Wolf Run|37.0|0
+Arena of Glory|25.2|16
+Reliquary Tower|23.6|-2
+Yavimaya, Cradle of Growth|21.1|0
+Boseiju, Who Endures|21.1|0
+Rogue's Passage|20.7|-7
+Castle Garenbrig|17.9|9
+Spinerock Knoll|15.0|8
+Command Beacon|10.2|4
+Temple of the False God|6.9|-2
+Bonders' Enclave|6.9|2
+Underdark Rift|6.5|6
+Three Tree City|6.1|2
+Skarrg, the Rage Pits|5.7|-4
+Sol Ring|90.2|13
+Arcane Signet|72.8|12
+Dragon's Hoard|37.0|34
+Gruul Signet|26.0|4
+Carnelian Orb of Dragonkind|21.5|20
+Talisman of Impulse|20.3|-2
+Herd Heirloom|17.5|10|228
+Jade Orb of Dragonkind|17.5|16
+Commander's Sphere|15.4|10
+Orb of Dragonkind|14.6|14
+Mox Jasper|11.1|10|234
+Dragonstorm Globe|8.8|8|228
+Fellwar Stone|7.3|-3
+Thought Vessel|6.9|-3
+Thran Dynamo|5.3|-2
+Mind Stone|5.3|-1
+Command Tower|91.1|9
+Cinder Glade|78.0|11
+Stomping Ground|60.2|9
+Rootbound Crag|59.8|2
+Rockfall Vale|55.3|11
+Game Trail|54.1|11
+Haven of the Spirit Dragon|49.6|46
+Karplusan Forest|48.4|6
+Spire Garden|48.0|10
+Path of Ancestry|42.7|26
+Cragcrown Pathway // Timbercrown Pathway|40.7|20
+Mossfire Valley|39.0|8
+Exotic Orchard|37.8|13
+Gruul Turf|36.6|2
+Thornspire Verge|34.6|8
+Wooded Foothills|34.1|1
+Maelstrom of the Spirit Dragon|25.2|24|230
+Commercial District|23.2|3
+Temple of Abandon|22.4|-6
+Cavern of Souls|22.4|15
+Fire-Lit Thicket|22.4|4
+Evolving Wilds|19.9|-4
+Copperline Gorge|17.9|0
+Sheltered Thicket|16.7|-5
+Myriad Landscape|14.6|0
+Temple of the Dragon Queen|13.8|13
+Fabled Passage|13.0|-3
+Disciple of Freyalise // Garden of Freyalise|11.8|1
+Training Compound|10.9|2|110
+Taiga|10.6|-4
+Grove of the Burnwillows|10.6|2
+Terramorphic Expanse|10.2|-8
+Rugged Highlands|9.8|-2
+Secluded Courtyard|8.9|7
+Prismatic Vista|7.7|1
+Reflecting Pool|7.7|5
+Unclaimed Territory|6.9|5
+Windswept Heath|6.5|-4
+Highland Forest|6.5|0
+Bloodstained Mire|6.5|-3
+Wooded Ridgeline|5.7|-6
+Kazandu Refuge|5.3|2
