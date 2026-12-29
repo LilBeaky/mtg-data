@@ -2,22 +2,22 @@
 # bracket: 3
 # plan: Ramp into Klauth as early as possible (Dragonspeaker Shaman and the Dragon-mana lands help pay), then attack with haste: combat power becomes spell-only mana that carries between phases. Spend it to go off the same turn: Dracogenesis or Dragonstorm chains of Dragons with Terror of the Peaks pinging, Finale of Devastation for X of 10+ (+X/+X and haste to the team), or Biorhythm to set every life total to its creature count.
 # key: Klauth, Unrivaled Ancient; Dragonspeaker Shaman; Terror of the Peaks; Dracogenesis; Dragonstorm; Finale of Devastation; Biorhythm
+# pets: Ruby Medallion
 Commander
 1 Klauth, Unrivaled Ancient
 
 Deck
 1 Ancient Bronze Dragon
-1 Animist's Awakening
+1 Ancient Copper Dragon
+1 Archdruid's Charm
 1 Arena of Glory
 1 Atarka, World Render
 1 Balefire Dragon
-1 Become the Avalanche
 1 Biorhythm
 1 Blast-Furnace Hellkite
 1 Bonders' Enclave
 1 Bower Passage
 1 Breaching Dragonstorm
-1 Broodcaller Scourge
 1 Castle Embereth
 1 Castle Garenbrig
 1 Chord of Calling
@@ -30,15 +30,16 @@ Deck
 1 Dragonhawk, Fate's Tempest
 1 Dragonspeaker Shaman
 1 Dragonstorm
+1 Elvish Mystic
 1 Emerald Medallion
 1 Encroaching Dragonstorm
-1 Evendo, Waking Haven
 1 Exotic Orchard
 1 Fanatic of Rhonas
 1 Finale of Devastation
 8 Forest
 1 Game Trail
 1 Garruk's Uprising
+1 Goblin Anarchomancer
 1 Goreclaw, Terror of Qal Sisma
 1 Green Sun's Zenith
 1 Gwenna, Eyes of Gaea
@@ -53,15 +54,15 @@ Deck
 1 Last March of the Ents
 1 Lathliss, Dragon Queen
 1 Llanowar Elves
+1 Llanowar Tribe
 1 Maelstrom of the Spirit Dragon
 1 Mossfire Valley
 1 Mosswort Bridge
 5 Mountain
+1 Nature's Lore
 1 Nature's Rhythm
-1 Ohran Frostfang
 1 Overwhelming Stampede
 1 Path of Ancestry
-1 Rampant Growth
 1 Return of the Wildspeaker
 1 Rhythm of the Wild
 1 Rishkar's Expertise
@@ -73,24 +74,24 @@ Deck
 1 Selvala, Heart of the Wilds
 1 Shadow in the Warp
 1 Shamanic Revelation
-1 Shared Animosity
 1 Sheltered Thicket
 1 Signal the Clans
 1 Sol Ring
 1 Somberwald Sage
-1 Spinerock Knoll
+1 Spire Garden
 1 Stomping Ground
 1 Stormscale Scion
-1 Strength of the Tajuru
-1 Temple of Abandon
+1 Sylvan Library
 1 Terror of the Peaks
-1 The Cloudsea Djinn
 1 Thornspire Verge
 1 Thrakkus the Butcher
 1 Three Visits
+1 Training Compound
 1 Unnatural Growth
 1 Utvara Hellkite
 1 Valakut Awakening
+1 Wild Growth
+1 Wooded Ridgeline
 1 Worldly Tutor
 1 Wrathful Red Dragon
 1 Wulfgar of Icewind Dale
