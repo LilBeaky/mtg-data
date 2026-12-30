@@ -84,6 +84,7 @@ def checks():
              must=["Nyxbloom Ancient", "Dracogenesis", "reskin: 'The Cloudsea Djinn' is this card"],
              must_not=["NOT FOUND"]),
         dict(name="combos", cmd=S("mtg.py", "combos", "Thassa's Oracle")),
+        dict(name="combos two-card rule", cmd=S("mtg.py", "combos", "Exquisite Blood", "Sanguine Bond"), must=["[B4 2-card rule] Exquisite Blood + Sanguine Bond"]),
         dict(name="rulings", cmd=S("mtg.py", "rulings", "Plaza of Heroes")),
         dict(name="tags", cmd=S("mtg.py", "tags", "Sol Ring")),
         # ---- audit

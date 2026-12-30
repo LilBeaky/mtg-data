@@ -702,11 +702,11 @@ def cmd_deck(args):
     if dc is None:
         print("combos: no spellbook_combos file — 2-card combo check NOT done")
     else:
-        dc.sort(key=lambda v: (-(v.get("bracket") or 0), len(v["cards"])))
+        dc.sort(key=lambda v: (-combo_bracket(v), len(v["cards"])))
         two = [v for v in dc if len(v["cards"]) == 2]
-        top = max((v.get("bracket") or 0 for v in dc), default=0)
-        print(f"combos: {len(dc)} complete in deck ({len(two)} two-card) | highest Spellbook tag bracket: {top or 'n/a'} | {combo_age_note(ts)}")
-        show = dc if "--all-combos" in o else [v for v in dc if (v.get("bracket") or 0) >= 3 or len(v["cards"]) == 2]
+        top = max((combo_bracket(v) for v in dc), default=0)
+        print(f"combos: {len(dc)} complete in deck ({len(two)} two-card) | highest combo bracket: {top or 'n/a'} | {combo_age_note(ts)}")
+        show = dc if "--all-combos" in o else [v for v in dc if combo_bracket(v) >= 3 or len(v["cards"]) == 2]
         for v in show: print("  " + combo_line(v))
         if len(show) < len(dc):
             print(f"  + {len(dc) - len(show)} lower-bracket combo(s) of 3+ cards hidden (--all-combos to list)")
@@ -770,10 +770,25 @@ def combo_age_note(ts):
     except Exception:
         return f"combo data from {ts}"
 
+def two_card_floor(v):
+    """Lowest bracket that allows two-card combos (data/brackets.json) if v is one: two cards, no generic piece, and it
+    goes infinite or ends the game. 0 for anything else. Needed since 2026-12-30: Spellbook's number covers Game Changers,
+    fast mana, land denial and early combos, but it gives a slow two-card combo (Exquisite Blood + Sanguine Bond) a 1."""
+    if len(v.get("cards") or []) != 2 or v.get("templates"): return 0
+    if not re.search(r"infinite|the game", "; ".join(v.get("produces") or []), re.I): return 0
+    ok = [int(b) for b, allowed in bracket_rules().get("two_card_combos_allowed", {}).items() if allowed]
+    return min(ok, default=0)
+
+def combo_bracket(v):
+    """The bracket to judge a combo by: Spellbook's own number, raised to the two-card floor. 0 = unknown."""
+    return max(v.get("bracket") or 0, two_card_floor(v))
+
 def combo_label(v):
-    """'Ruthless→B4' from an export with tags (before 2026-12-30), 'B4' from one with the bracket alone, '?' with neither."""
-    tag, b = v.get("tag"), v.get("bracket")
-    return "→".join(x for x in (TAG_NAMES.get(tag, tag), f"B{b}" if b else None) if x) or "?"
+    """'B3' = Spellbook's bracket, 'B4 2-card rule' = raised by two_card_floor, 'Ruthless→B4' = an export with tags
+    (before 2026-12-30), '?' = neither."""
+    tag, b = v.get("tag"), combo_bracket(v)
+    rule = " 2-card rule" if b > (v.get("bracket") or 0) else ""
+    return "→".join(x for x in (TAG_NAMES.get(tag, tag), f"B{b}{rule}" if b else None) if x) or "?"
 
 def combo_line(v):
     label = combo_label(v)
@@ -801,7 +816,7 @@ def cmd_combos(args):
         want.add(c["name"].lower())
     hits = [v for v in vs if want <= {x.lower() for x in v.get("cards", [])}]
     if "--bracket" in o:
-        hits = [v for v in hits if (v.get("bracket") or 0) >= o["--bracket"]]
+        hits = [v for v in hits if combo_bracket(v) >= o["--bracket"]]
     hits.sort(key=lambda v: -(v.get("pop") or 0))
     lim = o.get("--limit", 10)
     print(f"{len(hits)} combo(s)" + (f" (showing {lim})" if len(hits) > lim else "") + " | " + combo_age_note(ts))
@@ -820,7 +835,7 @@ def near_combos(deck_names, cmd_names, ci, max_price=None):
     a combo that needs a card as commander ('cmdr') counts only if that card is one of cmd_names,
     and is never completed by adding it to the 99. Returns (ts, rows, skipped) or (None, None, None).
     rows: [{"card": card dict, "combos": [variant...], "pop": summed popularity, "two": completes a
-    2-card combo with no generic 'requires' piece, "bracket": highest Spellbook tag bracket}], most popular first."""
+    2-card combo with no generic 'requires' piece, "bracket": highest combo_bracket}], most popular first."""
     ts, vs = combos()
     if vs is None: return None, None, None
     dn = {n.lower() for n in deck_names} | {n.lower() for n in cmd_names}
@@ -845,7 +860,7 @@ def near_combos(deck_names, cmd_names, ci, max_price=None):
         vlist.sort(key=lambda v: (len(v["cards"]), -(v.get("pop") or 0)))
         rows.append({"card": c, "combos": vlist, "pop": sum(v.get("pop") or 0 for v in vlist),
                      "two": any(len(v["cards"]) == 2 and not v.get("templates") for v in vlist),
-                     "bracket": max(v.get("bracket") or 0 for v in vlist)})
+                     "bracket": max(combo_bracket(v) for v in vlist)})
     rows.sort(key=lambda r: (-r["pop"], -len(r["combos"]), r["card"]["name"]))
     return ts, rows, skipped
 
@@ -856,7 +871,7 @@ def near_line(r, target=None):
             (f" ⚠ above target B{target}" if target and r["bracket"] > target else "") + \
             (" [GC]" if c.get("game_changer") else "")
     return (f"{c['name']} {price_str(c) or '(no price)'} → {len(r['combos'])} combo(s), "
-            f"Spellbook bracket up to {r['bracket'] or '?'} | pop {r['pop']}{flags}")
+            f"combo bracket up to {r['bracket'] or '?'} | pop {r['pop']}{flags}")
 
 def cmd_near(args):
     o = parse_opts(args[1:])

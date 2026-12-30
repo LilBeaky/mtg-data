@@ -207,7 +207,7 @@ def section_combos(c, allowed, lim, out):
     size = Counter(min(len(v["cards"]), 4) for v in hits)
     tags = Counter(mtg.combo_label(v) for v in hits)
     out.append("  size: " + ", ".join(f"{k if k < 4 else '4+'}-card {size[k]}" for k in sorted(size))
-               + " | Spellbook bracket: " + ", ".join(f"{k} {n}" for k, n in tags.most_common()))
+               + " | combo brackets: " + ", ".join(f"{k} {n}" for k, n in tags.most_common()))
     prod = Counter(p for v in hits for p in v.get("produces", []))
     out.append("  produces: " + "; ".join(f"{p} ({n})" for p, n in prod.most_common(8)))
     reqs = Counter(t for v in hits for t in v.get("templates") or [])

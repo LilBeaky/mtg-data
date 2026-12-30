@@ -141,7 +141,7 @@ All "unless agreed upon" at the table. Sol Ring is fine everywhere. A win off an
 - Permanent Fast Mana (PFM) is a subset of the Game Changers and not a Scryfall field: the list is in `brackets.json`; `mtg.py gc` marks it `[PFM]`.
 - Game Changer flags and Commander legality come from Scryfall via the daily refresh, which lags an announcement by hours to days. `brackets.json`'s `game_changers_add/remove` and `commander_unbanned/banned` are laid over the card data at load, so the scripts are right before Scryfall catches up. Clear them at the next announcement.
 - Audit §1 automates: GC and PFM counts vs allowance, 2-card combos, extra-turn cards, MLD regex flags. Suggestion lists (tutors.py, landbase.py, manasim.py) only offer GCs/PFM that fit the bracket.
-- A combo's bracket is Spellbook's opinion; review, don't rule. Since 2026-12-30 their export gives the number alone (`[B4]`); before, a tag (Ruthless 4, Spicy/Powerful 3, Oddball/Core 2, Exhibition 1). Combos with "requires" need that generic piece present.
+- A combo's bracket is Spellbook's opinion; review, don't rule. Since 2026-12-30 their export gives a number and no tag, on the December rules: Game Changers, fast mana, land denial and early combos count, but a slow two-card combo gets 1 (Exquisite Blood + Sanguine Bond). mtg.py raises any two-card combo that goes infinite or ends the game to the lowest bracket that allows them, and labels it `[B4 2-card rule]`; it reads the cards and result only, so check whether the pair really works alone. Combos with "requires" need that generic piece present.
 - By hand: real MLD vs regex flag, repeated or chained extra turns, whether a 2-card combo is intentional.
 - When designing, run `combos` on key cards before finalizing.
 
