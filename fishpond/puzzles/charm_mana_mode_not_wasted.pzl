@@ -1,0 +1,18 @@
+# title: Three lands, the same hand: the mana would not reach Klauth, so the Will is not spent on it
+# card: Jeska's Will
+# deck: Ians_Klauth_Dragons
+# turns: 1
+# forbid: Resolve Stack: Jeska.s Will.*Add \{R\}
+# sim: hybrid
+p0life=30
+p1life=30
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0battlefield=Mountain;Mountain;Forest
+p0hand=Jeska's Will
+p0command=Klauth, Unrivaled Ancient|IsCommander
+p0library=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain
+p1hand=Swamp;Swamp;Swamp;Swamp
+p1battlefield=Swamp;Swamp
+p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp

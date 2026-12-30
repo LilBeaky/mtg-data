@@ -1,0 +1,15 @@
+# title: Goblin Anarchomancer and one Forest: a two-mana green creature costs {1}
+# card: Goblin Anarchomancer
+# turns: 1
+# sim: hybrid
+# expect: Ai\(1\)-P1 cast Runeclaw Bear
+p0life=30
+p1life=30
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0battlefield=Goblin Anarchomancer;Forest
+p0hand=Runeclaw Bear
+p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest
+p1battlefield=Swamp;Swamp
+p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp

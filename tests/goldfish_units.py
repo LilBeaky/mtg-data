@@ -1445,6 +1445,70 @@ def _():
     s, gi = tu.card_tutors(KRAW["Signal the Clans"])[0], tu.card_tutors(KRAW["Gifts Ungiven"])[0]
     return (s.target.count, s.dest, gi.target.count, gi.dest) == (1, "hand", 2, "hand")
 
+# ---- cards the sims misread (2026-12-30: found in the Klauth, Wilson and Yusri sims)
+MNAMES = ["Jeska's Will", "Goblin Anarchomancer", "Burgeoning", "Joraga Treespeaker", "Ancestral Mask", "Kutzil, Malamet Exemplar",
+          "Rancor", "Forest", "Mountain", "Plains", "Grizzly Bears", "Shivan Dragon", "Sol Ring", "Student of Warfare", "Glorious Anthem"]
+MRAW = {c["name"]: c for c in json.load(open("data/trimmed_scryfall_v2.json", encoding="utf-8")) if c["name"] in set(MNAMES)}
+MK = {n: g.compile_card(MRAW[n], frozenset("RGW")) for n in MNAMES}
+
+def mgame(cmdr="Kutzil, Malamet Exemplar", lands=(), perms=(), hand=(), lib=(), cmd=()):
+    args = argparse.Namespace(order=g.ORDER_DEFAULT, draw=True, kill_commander=0, cast_interaction=False)
+    sim = g.Sim([n for n in MNAMES if n != cmdr], [cmdr], args, [], MK, frozenset("RGW"))
+    G = g.Game(sim, [MK[n] for n in hand], [MK[n] for n in lib], random.Random(1))
+    G.turn = 4; G.phase = 4; G.drops = 0
+    G.lands = [g.Perm(MK[n]) for n in lands]; G.perms = [g.Perm(MK[n]) for n in perms]; G.cmd = [MK[n] for n in cmd]
+    for p in G.lands + G.perms: p.sick = False
+    G._st = None
+    return G
+
+@check("Jeska's Will: held for the commander, then a ritual that casts it (mana mode only, no cards)")
+def _():
+    J = "Jeska's Will"
+    G = mgame("Shivan Dragon", lands=["Mountain"] * 4, hand=[J], lib=["Forest"] * 6, cmd=["Shivan Dragon"])   # 4 lands -> 1 + 4 = 5: no Dragon (6)
+    G.build_pool(); G.cast_loop(activate=False); held = MK[J] in G.hand and len(G.hand) == 1
+    H = mgame("Shivan Dragon", lands=["Mountain"] * 5, hand=[J], lib=["Forest"] * 6, cmd=["Shivan Dragon"])   # 5 lands -> 2 + 4 = 6
+    H.build_pool(); H.cast_loop(activate=False)
+    return held and not H.cmd and len(H.hand) == 0 and len(H.lib) == 6
+@check("Jeska's Will with the commander out: both modes, three cards and the mana")
+def _():
+    G = mgame("Shivan Dragon", lands=["Mountain"] * 3, perms=["Shivan Dragon"], hand=["Jeska's Will"], lib=["Shivan Dragon"] * 6)
+    G.build_pool(); G.resolve(MK["Jeska's Will"], "hand", 3)
+    return len(G.hand) == 3 and free_units(G) == 3 + 4
+@check("Goblin Anarchomancer: red or green spells cost {1} less, once for a red and green one; Sol Ring doesn't")
+def _():
+    G = mgame(perms=["Goblin Anarchomancer"])
+    c = lambda n: min(o[0] + len(o[1]) for o in G.options(MK[n], "hand"))
+    return (c("Shivan Dragon"), c("Grizzly Bears"), c("Goblin Anarchomancer"), c("Sol Ring")) == (5, 1, 2, 1)
+@check("Burgeoning: a land from hand for each opponent's land drop")
+def _():
+    G = mgame(perms=["Burgeoning"], lands=["Forest"], hand=["Forest", "Mountain", "Plains", "Forest", "Sol Ring"])
+    G.turn = 2; G.opponents()
+    return len(G.lands) == 4 and len(G.hand) == 2 and MK["Burgeoning"].cat == "ramp"
+@check("Joraga Treespeaker: no mana until it levels up; then {G}{G}, free from its second turn")
+def _():
+    J = "Joraga Treespeaker"
+    G = mgame(lands=["Forest", "Forest"], perms=[J]); G.perms[0].sick = True
+    G.build_pool(); a = free_units(G); G.cast_loop(activate=False); b = G.perms[0].k.level
+    H = mgame(lands=["Forest", "Forest"], perms=[J]); H.build_pool(); H.cast_loop(activate=False)
+    p = H.perms[0]
+    return (a, b) == (2, 1) and p.k.level == 2 and free_units(H) == 2 and H.stats(p)[:2] == (1, 2)
+@check("Level up reads every block: Student of Warfare 1/1, 3/3 first strike at 2 counters, 4/4 double strike at 7")
+def _():
+    k = MK["Student of Warfare"]; at = lambda n: k.levels[n + 1][2]
+    return (k.power, at(1).power, at(2).power, at(7).power) == (1, 1, 3, 4) and "first strike" in at(2).kw and "double strike" in at(7).kw and not k.kw
+@check("Ancestral Mask: +2/+2 per other enchantment, itself not counted")
+def _():
+    G = mgame(perms=["Grizzly Bears", "Ancestral Mask", "Rancor", "Burgeoning"])
+    G.perms[1].att = G.perms[2].att = G.perms[0]; G._st = None
+    return G.stats(G.perms[0])[:2] == (2 + 4 + 2, 2 + 4)
+@check("Kutzil: one card per player hit, only by a creature over its base power (an anthem counts)")
+def _():
+    def drawn(*extra):
+        G = mgame(perms=["Kutzil, Malamet Exemplar", "Grizzly Bears", *extra], lib=["Forest"] * 6)
+        G.fire("cdmg_any", G.perms[:2], opp=0)
+        return len(G.hand)
+    return (drawn(), drawn("Glorious Anthem")) == (0, 1)
+
 def main():
     fails = 0
     for name, fn in CHECKS:

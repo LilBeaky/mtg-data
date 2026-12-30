@@ -266,7 +266,8 @@ Each variant (empty fields omitted):
     ci        color identity, e.g. "UB"
     mv        total mana value needed to assemble
     tag       Spellbook bracket tag: R/S/P/O/C/E/B
-    bracket   their mapping: R=4, S=3, P=3, O=2, C=2, E=1 (B = banned card)
+    bracket   Spellbook's bracket. Since 2026-12-30 the export gives the number itself and no tag;
+              before, their mapping of the tag: R=4, S=3, P=3, O=2, C=2, E=1 (B = banned card)
     pop       popularity (deck count on EDHREC, per Spellbook)
     prereq    notable prerequisites (short text)
 
@@ -303,7 +304,7 @@ def spellbook_trim(v):
         "ci": g(v, "identity") or "",
         "mv": g(v, "manaValueNeeded", "mana_value_needed"),
         "tag": tag,
-        "bracket": SPELLBOOK_TAG_TO_BRACKET.get(tag),
+        "bracket": v["bracket"] if isinstance(v.get("bracket"), int) else SPELLBOOK_TAG_TO_BRACKET.get(tag),
         "pop": g(v, "popularity"),
         "prereq": (g(v, "notablePrerequisites", "notable_prerequisites") or "").strip(),
     }
@@ -355,7 +356,7 @@ def spellbook_main(argv):
         # 2026-12-30: an export came without readable bracket tags and wiped every combo's bracket. Keep the old file and
         # say what the export holds now, so spellbook_trim can be taught the new field.
         seen = {k: v[k] for k in v if "racket" in k.lower() or "tag" in k.lower()}
-        print(f"only {tagged:,} of {len(kept):,} combos have a bracket tag; not writing {dst}. "
+        print(f"only {tagged:,} of {len(kept):,} combos have a bracket; not writing {dst}. "
               f"Bracket-like fields: {json.dumps(seen, default=str)[:300] or 'none'}; all fields: {', '.join(sorted(v))[:600]}")
         sys.exit(1)
     out = {"timestamp": ts,
@@ -367,6 +368,9 @@ def spellbook_main(argv):
     print(f"export timestamp: {out['timestamp']}")
     print(f"variants in:  {n_in:,}")
     print(f"variants out: {len(kept):,}")
+    counts = {}
+    for t in kept: counts[t.get("bracket")] = counts.get(t.get("bracket"), 0) + 1
+    print("by bracket:   " + ", ".join(f"{b or 'none'}: {n:,}" for b, n in sorted(counts.items(), key=lambda x: x[0] or 0)))
     for k, n in skipped.items():
         if n: print(f"  skipped {k:<15} {n:,}")
 

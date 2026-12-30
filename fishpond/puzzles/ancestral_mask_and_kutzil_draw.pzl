@@ -1,0 +1,16 @@
+# title: Ancestral Mask on Kutzil: the AI casts it, attacks, and draws for the hit
+# card: Kutzil, Malamet Exemplar
+# turns: 1
+# sim: hybrid
+# expect: Ai\(1\)-P1 cast Ancestral Mask
+# expect: triggered Kutzil
+p0life=30
+p1life=30
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0battlefield=Kutzil, Malamet Exemplar;Oath of Nissa;Burgeoning;Forest;Forest;Forest
+p0hand=Ancestral Mask
+p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest
+p1battlefield=Swamp;Swamp
+p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp

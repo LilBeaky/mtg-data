@@ -38,7 +38,7 @@ tapped lands is. Example: Zur runs 13 tapped-early lands of 38 and none of that 
 
 ## Step 1 — turn-by-turn sim in landbase.py
 
-New report section "5 Tempo" (and a `--no-tempo` flag). Monte Carlo, on the play/draw per `--draw`,
+New report section "5 Tempo" (and a `--no-tempo` flag). Monte Carlo, drawing on turn 1 unless `--play`,
 turns 1–5, static draws (same limits as today: no draw/cycling/fetch thinning/land tutors).
 
 Per hand, each turn: draw, pick a land drop, count **usable** mana (untapped lands + ramp in play).

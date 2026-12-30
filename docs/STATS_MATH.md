@@ -96,10 +96,10 @@ def multivariate_at_least(N, cats, n):
                    for i in range(min_i, min(K_i, remaining_n) + 1))
     return rec(0, n, 1) / total
 
-def turn_curve(N, K, min_k, turns, on_play=True, hand=7):
+def turn_curve(N, K, min_k, turns, on_play=False, hand=7):
     """P(>= min_k copies of a K-count category seen) by each turn. Standard
-    Commander convention: 7-card hand, one draw per turn from turn 2 on the
-    play (or every turn on the draw)."""
+    Commander convention: 7-card hand, one draw per turn from turn 1 (CR
+    103.8c). on_play=True: a two-player starting player, who skips the first."""
     out = {}
     for t in turns:
         draws = (t - 1) if on_play else t

@@ -770,12 +770,16 @@ def combo_age_note(ts):
     except Exception:
         return f"combo data from {ts}"
 
+def combo_label(v):
+    """'Ruthless→B4' from an export with tags (before 2026-12-30), 'B4' from one with the bracket alone, '?' with neither."""
+    tag, b = v.get("tag"), v.get("bracket")
+    return "→".join(x for x in (TAG_NAMES.get(tag, tag), f"B{b}" if b else None) if x) or "?"
+
 def combo_line(v):
-    b = v.get("bracket")
-    tag = TAG_NAMES.get(v.get("tag"), v.get("tag", "?"))
+    label = combo_label(v)
     req = f" +req: {'; '.join(v['templates'])}" if v.get("templates") else ""
     cm = " [cmdr]" if v.get("cmdr") else ""
-    return (f"[{tag}{'→B' + str(b) if b else ''}] {' + '.join(v['cards'])}{cm}{req} "
+    return (f"[{label}] {' + '.join(v['cards'])}{cm}{req} "
             f"→ {'; '.join(v.get('produces', [])) or '?'} | pop {v.get('pop', 0)} | id {v['id']}")
 
 def cmd_combos(args):

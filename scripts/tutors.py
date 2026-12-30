@@ -9,7 +9,8 @@ abilities, typecycling and landcycling, transmute, commander abilities), builds 
   python3 scripts/tutors.py DECK [options]           (run from the repo root)
 
   --commander NAME    if the list has no Commander section
-  --draw              odds on the draw (default: on the play)
+  --play              skip your turn 1 draw (two-player games). Default: draw it, as every
+                      player does in multiplayer (CR 103.8c); --draw is still accepted
   --turns 4,6         turns for the odds tables (default 4,6)
   --no-lists          shorter output: counts instead of card lists
   --trials N          games sampled for multi-card packages (default 40000)
@@ -849,7 +850,7 @@ def how_used(t):
 
 def main():
     ap = argparse.ArgumentParser(description="Tutor graph and access analysis (see module docstring)")
-    ap.add_argument("deck"); ap.add_argument("--commander"); ap.add_argument("--draw", action="store_true")
+    ap.add_argument("deck"); ap.add_argument("--commander"); ap.add_argument("--play", action="store_true"); ap.add_argument("--draw", action="store_true")
     ap.add_argument("--turns", default="4,6"); ap.add_argument("--no-lists", action="store_true")
     ap.add_argument("--trials", type=int, default=40000)
     ap.add_argument("--no-infer", action="store_true", help="key cards from the header lines only")
@@ -867,13 +868,13 @@ def main():
     except ValueError: sys.exit("--turns takes a comma list, e.g. 4,6")
     if not turns or min(turns) < 1: sys.exit("--turns must be positive, e.g. 4,6")
     if a.trials < 1: sys.exit("--trials must be at least 1")
-    on_play, lists = not a.draw, not a.no_lists
+    on_play, lists = a.play and not a.draw, not a.no_lists
     o = Out(a.md)
     summary = {"turns": turns, "keys": [], "deps": [], "worth": [], "add": [], "swap": None, "played_trials": None,
                "fidelity": None, "yours": [], "inferred": [], "agree": None, "bad_keys": [], "packages": []}
     d = Deck(a.deck, a.commander)
     cmd = " + ".join(sorted(d.cmd_names)) or "(no commander)"
-    o.title(f"TUTORS: {cmd} | {d.N} cards in library | on the {'play' if on_play else 'draw'}")
+    o.title(f"TUTORS: {cmd} | {d.N} cards in library | {'on the play, no turn 1 draw' if on_play else 'drawing on turn 1'}")
     o.note("Odds ignore mana and the turns a chain takes (\"can you get there\", not \"how fast\"); goldfish.py is the mana check.")
 
     # ---- 1. inventory

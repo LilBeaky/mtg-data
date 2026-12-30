@@ -5,7 +5,8 @@ landbase.py — land count and land swaps for a Commander deck (mtg-data).
   python3 scripts/landbase.py DECK [options]           (run from the repo root)
 
   --commander NAME    if the list has no Commander section
-  --draw              odds on the draw (default: on the play)
+  --play              skip your turn 1 draw (two-player games). Default: draw it, as every
+                      player does in multiplayer (CR 103.8c); --draw is still accepted
   --turn T            development target: T mana by turn T (default 3)
   --develop P         target odds for that, in % (default 80)
   --screw P           cap on "2 or fewer lands by T4", in % (default 20)
@@ -261,7 +262,7 @@ def safe_cut(L, lands, a):
 def main():
     ap = argparse.ArgumentParser(description="Land count and land swaps for a Commander deck.")
     ap.add_argument("deck")
-    ap.add_argument("--commander"); ap.add_argument("--draw", action="store_true")
+    ap.add_argument("--commander"); ap.add_argument("--play", action="store_true"); ap.add_argument("--draw", action="store_true")
     ap.add_argument("--turn", type=int, default=3); ap.add_argument("--develop", type=float, default=80)
     ap.add_argument("--screw", type=float, default=20); ap.add_argument("--flood", type=float, default=25)
     ap.add_argument("--lands", type=int); ap.add_argument("--swaps", type=int, default=4)
@@ -274,7 +275,7 @@ def main():
     a = ap.parse_args()
     _w = mtg.stale_warning()
     if _w: print(_w)
-    on_play = not a.draw
+    on_play = a.play and not a.draw
     meta = mtg.parse_deck_meta(a.deck)
     PROTECT.update(c["name"] for c in (mtg.find(p)[0] for p in meta.get("pets", [])) if c)
 
@@ -297,7 +298,7 @@ def main():
     n_acc = sum(q for q, c, k in lib if ms.accelerates(k))
     print(f"=== LANDBASE: {' + '.join(c['name'] for c, k in cmdrs) or 'no commander'} | N={N} | {L0} lands"
           f"{f' + {mdfc} MDFC land backs' if mdfc else ''} | ramp {n_acc} ({rocks_all} mana rocks/dorks) | "
-          f"{'on the play' if on_play else 'on the draw'} ===")
+          f"{'on the play, no turn 1 draw' if on_play else 'drawing on turn 1'} ===")
 
     # ----- 1. land count -----
     T = a.turn

@@ -1,0 +1,19 @@
+# title: Six lands, Jeska's Will, Klauth (7) in the command zone, an opponent holding four cards: the Will's mana casts Klauth this turn (it exiled three cards instead)
+# card: Jeska's Will
+# deck: Ians_Klauth_Dragons
+# turns: 1
+# sim: hybrid
+# expect: Ai\(1\)-P1 cast Jeska's Will
+# expect: Ai\(1\)-P1 cast Klauth, Unrivaled Ancient
+p0life=30
+p1life=30
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0battlefield=Mountain;Mountain;Mountain;Forest;Forest;Forest
+p0hand=Jeska's Will
+p0command=Klauth, Unrivaled Ancient|IsCommander
+p0library=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain
+p1hand=Swamp;Swamp;Swamp;Swamp
+p1battlefield=Swamp;Swamp
+p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp

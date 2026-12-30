@@ -8,7 +8,8 @@ USAGE
 OPTIONS
   --commander NAME     if the list has no Commander section
   --bracket N          target bracket (default: read from a "bracket: N" header line)
-  --draw               odds on the draw (default: on the play)
+  --play               skip your turn 1 draw (two-player games). Default: draw it, as every
+                       player does in multiplayer (CR 103.8c); --draw is still accepted
   --k ROLE=N           confirmed count for a role; overrides tags. Repeatable:
                        --k protection=7 --k ramp=11
   --snapshot PATH      EDHREC snapshot to diff (default: newest match in snapshots/)
@@ -119,7 +120,7 @@ def parse_args(argv):
             else:
                 o[a[2:]] = v
             continue
-        if a in ("--draw", "--no-edhrec", "--all-combos", "--no-lists", "--no-landbase", "--no-sim", "--no-tutors"):
+        if a in ("--play", "--draw", "--no-edhrec", "--all-combos", "--no-lists", "--no-landbase", "--no-sim", "--no-tutors"):
             o[a[2:]] = True; i += 1; continue
         pos.append(a); i += 1
     if not pos:
@@ -208,7 +209,7 @@ def print_tutors(path, o, lists):
     fd, jpath = tempfile.mkstemp(suffix=".json"); os.close(fd)
     cmd = [sys.executable, os.path.join(ROOT, "tutors.py"), path, "--json", jpath]
     if o.get("commander"): cmd += ["--commander", o["commander"]]
-    if o.get("draw"): cmd += ["--draw"]
+    if o.get("play") and not o.get("draw"): cmd += ["--play"]
     if o.get("no-lists"): cmd += ["--no-lists"]
     if o.get("no-sim"): cmd += ["--no-played"]
     try:
@@ -304,7 +305,7 @@ def print_landbase(path, o, lists):
         print(f"  land count and swaps: skipped (--no-landbase); run landbase.py {path}"); return
     cmd = [sys.executable, os.path.join(ROOT, "landbase.py"), path]
     if o.get("commander"): cmd += ["--commander", o["commander"]]
-    if o.get("draw"): cmd += ["--draw"]
+    if o.get("play") and not o.get("draw"): cmd += ["--play"]
     if o.get("no-sim"): cmd += ["--no-sim"]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
@@ -326,7 +327,7 @@ def print_landbase(path, o, lists):
 def main():
     o = parse_args(sys.argv[1:])
     path = o["path"]
-    on_play = not o.get("draw")
+    on_play = bool(o.get("play")) and not o.get("draw")
     seen = lambda t: sm.cards_seen(t, on_play)
     lists = not o.get("no-lists")
 
@@ -407,7 +408,7 @@ def main():
     _w = mtg.stale_warning()
     if _w: print(_w)
     print(f"=== AUDIT: {' + '.join(c['name'] for c in cmdrs) or 'no commander'} | N={N} library cards | "
-          f"{'on the play' if on_play else 'on the draw'} | {today} ===")
+          f"{'on the play, no turn 1 draw' if on_play else 'drawing on turn 1'} | {today} ===")
     if any_user:
         print(f"role source: {'YOUR TAGS' if user_primary else 'oracle tags'} "
               f"(#tags on {100 * coverage:.0f}% of nonland cards"
@@ -579,8 +580,8 @@ def main():
             print(f"  ! manasim.py failed: {sim_err}")
 
     # ----- 4. roles & odds -----
-    t = "play" if on_play else "draw"
-    print(f"\n## 4. Roles & odds (on the {t}: opener = 7 cards, T3 = {seen(3)}, T4 = {seen(4)}, T6 = {seen(6)})")
+    t = "on the play, no turn 1 draw" if on_play else "drawing on turn 1"
+    print(f"\n## 4. Roles & odds ({t}: opener = 7 cards, T3 = {seen(3)}, T4 = {seen(4)}, T6 = {seen(6)})")
     report = AUDIT_ROLES + [r for r in CATEGORIES if r not in AUDIT_ROLES and r not in FLAG_ONLY
                             and (r not in SUBSET_ROLES or uset[r] or r in o["k"])
                             and (oset[r] or uset[r] or r in o["k"])]
@@ -622,7 +623,7 @@ def main():
     print_tutors(path, o, lists)
 
     # ----- 5. density & flood -----
-    print("\n## 5. Density & flood (first 12 cards ≈ T6 on the play)")
+    print(f"\n## 5. Density & flood (first 12 cards = T{6 if on_play else 5})")
     def density(Mx):
         return sm.hyper_at_least(N, N - Mx, 12, 4), sm.hyper_at_least(N, Mx, 12, 8)
     d = density(M)

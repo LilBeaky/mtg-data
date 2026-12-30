@@ -12,7 +12,8 @@ Medallion for a green spell).
   python3 scripts/manasim.py DECK [options]            (run from the repo root)
 
   --commander NAME   if the list has no Commander section
-  --draw             on the draw (default: on the play)
+  --play             skip your turn 1 draw (two-player games). Default: draw it, as every
+                     player does in multiplayer (CR 103.8c); --draw is still accepted
   --turns N          turns per game (default 8)
   --trials N         games (default 3000)
   --seed N           RNG seed (default 1)
@@ -30,7 +31,7 @@ REPORT
 
 Shared with landbase.py (land-count table) and audit.py (section 3).
 """
-import argparse, os, random, sys
+import argparse, copy, os, random, sys
 from types import SimpleNamespace
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -50,7 +51,7 @@ def _land_search_act(a):
 def accelerates(k):
     """goldfish.py's own ramp category (mana producers, land search, extra land drops, cost
     reducers, free/alt casting, mana doublers, Treasure), plus rituals (one-turn mana)."""
-    return not k.is_land and (k.cat == "ramp" or k.ritual)
+    return not k.is_land and (k.cat == "ramp" or k.ritual or bool(k.rit_mode))
 
 def plays_in_tutor_mode(k):
     """Tutor mode also plays card flow: goldfish.py's draw category (draw, look, tutors, wheels, recursion to hand)
@@ -85,7 +86,8 @@ def why(k):
         elif t in ("mana_mult", "mana_add"): out.append("mana doubler" if t == "mana_mult" else "extra mana")
         elif t == "reduce_dyn": out.append("scaling reducer")
         elif t in ("lands_any", "spend_any"): out.append("fixing")
-    if k.ritual: out.append("ritual")
+    if k.ritual or k.rit_mode: out.append("ritual")
+    if k.leveler and k.levels: out.append("levels up into mana")
     if k.sac_outlets: out.append("sacrifice for mana")
     if k.untapper: out.append("untaps a mana source")
     if getattr(k, "cond_units", None): out.append("conditional mana")
@@ -250,6 +252,14 @@ def _inert(k, keep_tutor_acts=False):
     return f
 
 
+def _as_ritual(k):
+    """Jeska's Will here is its mana mode: the commander isn't out yet (it's what the ritual is for), so it's one mode."""
+    if not k.rit_mode: return k
+    f = copy.copy(k)
+    f.spell, f.ritual, f.rit_mode, f.cmd_modes, f.cat = k.rit_mode, True, None, [], "other"
+    return f
+
+
 def load(path, commander=None):
     """Compiled deck: (N, lib [(qty, card, Card)], commanders [(card, Card)], anyc, keys [names])."""
     entries = mtg.parse_deck(path)
@@ -300,7 +310,7 @@ def compile_named(name, anyc):
     return c["name"], k
 
 
-def build(deck, on_play=True, land_delta=0, extra_targets=(), add_cards=(), cut_cards=(), mode="ramp",
+def build(deck, on_play=False, land_delta=0, extra_targets=(), add_cards=(), cut_cards=(), mode="ramp",
           inert_names=(), want=None):
     """The mana-only goldfish Sim for a loaded deck: lands and accelerants real, the rest inert.
     land_delta adds basics (or cuts them); cut_cards come out by name, add_cards go in. Every change takes
@@ -317,7 +327,7 @@ def build(deck, on_play=True, land_delta=0, extra_targets=(), add_cards=(), cut_
     names, cache = [], {}
     for q, c, k in lib:
         if c["name"] in inert_names: cache[c["name"]] = _inert(k, False)     # taken out: its tutoring goes too
-        else: cache[c["name"]] = k if real(k) else _inert(k, tutors_on)
+        else: cache[c["name"]] = _as_ritual(k) if real(k) else _inert(k, tutors_on)
         names += [c["name"]] * q
     open_slots = []                                     # slots of cut cards
     for n in [n for n, q in cut.items() for _ in range(q)] + list(cut_cards):
@@ -335,7 +345,7 @@ def build(deck, on_play=True, land_delta=0, extra_targets=(), add_cards=(), cut_
     for n in new:
         if n not in cache:
             if n in add: cache[n] = gf.compile_card(mtg.find(n)[0], anyc)
-            else: n2, k2 = compile_named(n, anyc); cache[n] = k2
+            else: n2, k2 = compile_named(n, anyc); cache[n] = _as_ritual(k2)
         if open_slots: names[open_slots.pop(0)] = n
         elif inert_slots: names[inert_slots.pop()] = n
         else: names.append(n)
@@ -376,7 +386,7 @@ def build(deck, on_play=True, land_delta=0, extra_targets=(), add_cards=(), cut_
 # and the audit's, goes through simulate().
 TRIALS_CAP = int(os.environ.get("MTG_TRIALS_CAP") or 0)
 
-def simulate(path, commander=None, on_play=True, trials=3000, turns=8, seed=1, land_delta=0, extra_targets=(), deck=None,
+def simulate(path, commander=None, on_play=False, trials=3000, turns=8, seed=1, land_delta=0, extra_targets=(), deck=None,
              add_cards=(), cut_cards=(), mode="ramp", inert_names=(), want=None):
     """Run the mana-only games. Returns a dict: lands, N, dev (P(T mana by T)), mana/lands medians,
     targets {name: {"mv", "zone", "by": {t: p}, "by_hit": {t: (p, share of games)}, "median"}}, coverage."""
@@ -437,7 +447,7 @@ def simulate(path, commander=None, on_play=True, trials=3000, turns=8, seed=1, l
     return out
 
 
-def line(deck, hand, draws, turns=6, on_play=True, extra_targets=()):
+def line(deck, hand, draws, turns=6, on_play=False, extra_targets=()):
     """A scripted game: this opening hand, then these draws in order (the rest of the library after them,
     shuffled). Returns (first castable turn per target, play-by-play)."""
     sim, tg, names, cache, add, cut = build(deck, on_play, 0, extra_targets)
@@ -585,7 +595,7 @@ def ramp_candidates(deck, bracket=None, max_price=None, limit=30):
         except Exception: continue
         ov = gf.load_overrides().get(mtg.norm(c["name"]))
         if ov: gf.apply_override(k, ov, anyc)
-        if not accelerates(k) or k.ritual: continue
+        if not accelerates(k) or k.ritual or k.rit_mode: continue
         cmd_red = any(s[0] in ("reduce", "free", "alt") and any(gf.spell_ok(ck, s[1]) for ck in cmd_ks) for s in k.statics)
         if mv > 3 and not cmd_red: continue
         if k.status != "modeled": partial += 1
@@ -779,7 +789,7 @@ def print_land_or_ramp(res, flood_of=None):
 def main():
     ap = argparse.ArgumentParser(description="Mana development with ramp (see module docstring)")
     ap.add_argument("deck"); ap.add_argument("--commander")
-    ap.add_argument("--draw", action="store_true")
+    ap.add_argument("--play", action="store_true"); ap.add_argument("--draw", action="store_true")   # --draw: the default now
     ap.add_argument("--turns", type=int, default=8); ap.add_argument("--trials", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--target", action="append", default=[])
@@ -793,7 +803,7 @@ def main():
     if a.deck.lower().endswith(".dck"): sys.exit("this is a Forge .dck file; pass the .txt list")
     deck = load(a.deck, a.commander)
     N, lib, cmdrs, anyc, keys = deck
-    on_play = not a.draw
+    on_play = a.play and not a.draw
     if a.hand:
         split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
         first, log = line(deck, split(a.hand), split(a.draws), a.turns, on_play, a.target)
@@ -816,7 +826,7 @@ def main():
     cmd = " + ".join(c["name"] for c, _ in cmdrs) or "(no commander)"
     print(f"=== MANASIM: {cmd} | N={res['N']} | {res['lands']} lands"
           + (f" ({'+' if delta > 0 else ''}{delta}: {res['add'] or res['cut']})" if delta else "")
-          + f" | {len(res['coverage']['rows'])} accelerants | {'on the play' if on_play else 'on the draw'} ===")
+          + f" | {len(res['coverage']['rows'])} accelerants | {'on the play, no turn 1 draw' if on_play else 'drawing on turn 1'} ===")
     res["fidelity"] = fid
     report(res, on_play, lo, wd)
     print("\nLimits: goldfish.py's pilot and card reading; no draw or tutors; no opponents' interaction. "

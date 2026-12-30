@@ -14,7 +14,8 @@ dies (which ends the game). Full docs: USE_INSTRUCTIONS.md §6, docs/GOLDFISH.md
 
   --turns N              turns per game (default 8)
   --trials N             games per build (default 2000)
-  --draw                 you're on the draw (default: on the play)
+  --play                 skip your turn 1 draw (two-player games). Default: draw it, as every
+                         player does in multiplayer (CR 103.8c); --draw is still accepted
   --seed N               RNG seed (default 1); every build replays the same shuffles
   --track "Label=REGEX"  first-cast turn for any card whose name matches REGEX
                          (repeatable; a bare card name also works). '# track: Label=REGEX'
@@ -1354,6 +1355,9 @@ class Card:
         self.animate = None      # manland: (generic, pips, power, toughness, keywords, subtypes, quoted ability) until end of turn
         self.levels = {}         # Class: level -> (generic, pips, the Card at that level, level-up effects); self.level: this Card's
         self.level = 1
+        self.leveler = False     # level up (CR 711): level = level counters + 1, same machinery as a Class
+        self.cmd_modes = []      # "choose one; both if you control a commander": [each mode's effects], best first
+        self.rit_mode = None     # the all-mana mode of such a spell (Jeska's Will): castable as a ritual
         self.gy_acts = []        # 'Return ~ from your graveyard to the battlefield/hand' abilities (Reassembling Skeleton)
         self.kicker = None       # (generic, pips, multikicker?): paid at cast when affordable (Tear Asunder, Everflowing Chalice)
         self.imprint = False     # Chrome Mox: exiles a nonartifact, nonland card from hand; taps for its colors
@@ -1469,7 +1473,9 @@ def combat_static(k, lo):
         dp, dt = _pt_val(m.group("p"), m.group("fe") or ""), _pt_val(m.group("t"), m.group("fe") or "")
         if dp is None or dt is None: return None
         if m.group("fe") and isinstance(dp, int):          # '+1/+1 for each artifact you control'
-            key = clean_dyn(m.group("fe").replace(" for each ", "", 1))
+            fe = m.group("fe").replace(" for each ", "", 1)
+            # Ancestral Mask: your other enchantments (opponents' aren't simulated, so a floor)
+            key = ("enchantments_o",) if re.fullmatch(r"other enchantment (?:on the battlefield|you control)", fe) else clean_dyn(fe)
             if not key: return None
             dp, dt = ("per", dp, key), ("per", dt, key)
     kwtxt = mm.group("kw") or ""
@@ -1487,7 +1493,7 @@ def combat_static(k, lo):
     k.statics.append(("anthem", cf[0], dp, dt, frozenset(kws), cf[1], cf[2]))
     return True
 
-PERM_QUALS = ("pow_max", "kw", "ctr", "nonsub", "modified", "equipped", "enchanted", "historic", "nonleg", "colorless", "nontype",
+PERM_QUALS = ("pow_max", "pumped", "kw", "ctr", "nonsub", "modified", "equipped", "enchanted", "historic", "nonleg", "colorless", "nontype",
               "basic", "alltypes")
 PERM_OK_WORDS = {"a", "an", "another", "other", "or", "and", "nontoken", "token", "tokens", "creature", "creatures", "artifact",
                  "artifacts", "enchantment", "enchantments", "permanent", "permanents", "land", "lands", "planeswalker",
@@ -1500,6 +1506,8 @@ def perm_filt(article, subj):
     extra = {}
     m = re.search(r"\bwith power (\d+) or less\b", subj)
     if m: extra["pow_max"] = int(m.group(1)); subj = subj.replace(m.group(0), "")
+    m = re.search(r"\b(?:each )?with power greater than its base power\b", subj)     # Kutzil, Ms. Marvel
+    if m: extra["pumped"] = True; subj = subj.replace(m.group(0), "")
     m = re.search(r"\bwith (" + "|".join(COMBAT_KW + COMBAT_KWN) + r")\b", subj)
     if m: extra["kw"] = m.group(1); subj = subj.replace(m.group(0), "")          # 'a creature you control with flying'
     m = re.search(r"\bwith (?:a |one or more )?(\+1/\+1 )?counters? on (?:it|them)\b", subj)
@@ -1700,6 +1708,8 @@ STATIC_RX = [
      lambda m, lo: ("alt", parse_filter(m.group(2)), parse_cost(m.group(1)))),
     (r"^([\w ,]*?)spells?(?: you cast)?( with power \d+ or greater)?(?: each turn)? costs? \{(\d+)\} less to cast\.?$",
      lambda m, lo: ("reduce", parse_filter(m.group(1) + (m.group(2) or "")), int(m.group(3)))),
+    (r"^each spell you cast that's ([\w ,]+?) costs \{(\d+)\} less to cast\.?$",          # Goblin Anarchomancer: red or green
+     lambda m, lo: ("reduce", parse_filter(m.group(1)), int(m.group(2)))),
     # Strong Back: read as always on (Auras go on the creature it enchants, the pilot's best attacker) ~approx
     (r"^([\w ,]*?)spells? you cast that targets? (?:an? )?(?:enchanted|equipped) creature costs? \{(\d+)\} less to cast",
      lambda m, lo: ("reduce", parse_filter(m.group(1)), int(m.group(2)))),
@@ -1774,7 +1784,7 @@ def combat_trigger(k, lo):
         f = perm_filt("a", m.group("subj")) if m.group("subj") else None
         if m.group("subj") and not f: return False                   # an unread filter isn't 'any creature'
         return add("attack_any", f, m.group("fx"))
-    m = re.match(r"^whenever one or more (?P<subj>[^,]+?) deal combat damage to (?:a player|an opponent|one or more players),\s*(?P<fx>.+)$", lo)
+    m = re.match(r"^whenever one or more (?P<subj>[^,]+?) deals? combat damage to (?:a player|an opponent|one or more players),\s*(?P<fx>.+)$", lo)
     if m:
         if "opponent controls" in m.group("subj") or not perm_filt("a", m.group("subj")): return False
         return add("cdmg_any", perm_filt("a", m.group("subj")), m.group("fx"))
@@ -1883,6 +1893,11 @@ def parse_trigger(k, lo):
             f = f or parse_filter("")
             f["targets"] = "self" if m.group("tg") == "~" else "modified" if "modified" in m.group("tg") else "creature"
         k.trig.append(("cast", f, fx, "first" in (m.group(1) or ""), tax, False)); return bool(fx)
+    m = re.match(r"^whenever an opponent plays a land,\s*(.+)$", lo)                 # Burgeoning: ~opp, one land drop per opponent a round
+    if m:
+        fx, tax = parse_fx(m.group(1))
+        if fx: k.trig.append(("opp_land", None, fx, False, tax, False))
+        return bool(fx)
     m = re.match(r"^when(?:ever)? (?P<self>~ or )?(a|an|another|one or more) (?P<subj>.+?) enters?(?: the battlefield)?(?P<oratk> or attacks)?(?: under your control)?(?: this turn)?,\s*(?P<fx>.+)$", lo)
     if m:
         subj = m.group("subj")
@@ -2226,12 +2241,12 @@ def modal_lines(lines):
     while i < len(lines):
         m = MODAL_RX.match(lines[i])
         mc = re.match(r"^choose one\. if you control a commander as you cast (?:this spell|~), you may choose both instead\.?$", lines[i], re.I)
-        if mc:                                            # Jeska's / Klauth's Will: both modes (a commander is usually out)
+        if mc:                                            # Jeska's / Klauth's Will: both modes with a commander out, else one
             bullets = []
             j = i + 1
             while j < len(lines) and lines[j].startswith("•"):
                 bullets.append(re.sub(r"^•\s*(?:[^—]{1,30}—\s*)?", "", lines[j])); j += 1
-            if bullets: out.append(("MODAL", "", 2, bullets)); i = j; continue
+            if bullets: out.append(("MODAL_CMD", "", 2, bullets)); i = j; continue
         if m:
             bullets = []
             j = i + 1
@@ -2246,7 +2261,7 @@ def modal_lines(lines):
 
 def parse_modal(k, item, anyc, abil):
     """Pick the goldfish-best mode(s) and parse them as if printed alone."""
-    _, pre, take, bullets = item
+    tag, pre, take, bullets = item
     def score(b):
         fx, _ = parse_fx(b)
         kinds = [e[0] for e in fx]
@@ -2259,7 +2274,11 @@ def parse_modal(k, item, anyc, abil):
     text = " ".join(b if b.endswith(".") else b + "." for b in chosen)
     if not pre:
         if k.types & {"Instant", "Sorcery"}:
-            fx, _ = parse_fx(text); k.spell += fx; return bool(fx)
+            fx, _ = parse_fx(text); k.spell += fx
+            if tag == "MODAL_CMD" and len(chosen) > 1:
+                k.cmd_modes = [score(b)[1] for b in chosen]
+                k.rit_mode = next((m for m in k.cmd_modes if all(e[0] in ("mana", "mana_n") for e in m)), None)
+            return bool(fx)
         return False
     lo = (pre + ", " + text).lower()
     lo = re.sub(r"^[a-z][\w' ]* — ", "", lo)
@@ -2311,6 +2330,39 @@ def compile_class(c, anyc, text):
         if cards[1].status == "modeled": cards[1].status = "partial"
     return cards[1]
 
+def compile_leveler(c, anyc, text):
+    """CR 711: a level up creature. Its state is its number of level counters (level = counters + 1 here), and each state's
+    Card reads the LEVEL block it falls in: abilities and power/toughness. Runs on the Class machinery."""
+    cost, blocks, cur = None, [(0, None, [])], None
+    for L in text.split("\n"):
+        L = L.strip()
+        lu = re.match(r"^level up ((?:\{[^}]+\})+)", L, re.I); lb = re.fullmatch(r"LEVEL (\d+)(?:-\d+|\+)", L)
+        pt = re.fullmatch(r"(\d+)/(\d+)", L)
+        if lu: cost = parse_cost(lu.group(1))[:2]
+        elif lb: blocks.append((int(lb.group(1)), None, []))
+        elif pt and len(blocks) > 1 and blocks[-1][1] is None: blocks[-1] = (blocks[-1][0], pt.groups(), blocks[-1][2])
+        elif L: blocks[-1][2].append(L)
+    if not cost or len(blocks) < 2: return None
+    face = {n: compile_card(dict(c, oracle_text="\n".join(ls), _class_level=n + 1, **(dict(power=p[0], toughness=p[1]) if p else {})), anyc)
+            for n, p, ls in blocks}
+    top = max(face)
+    cards = {}
+    for n in range(top + 1):
+        kk = copy.copy(face[max(b for b in face if b <= n)])
+        kk.acts = list(kk.acts); kk.levels = {}; kk.level = n + 1; kk.leveler = True; kk.raw = c
+        cards[n] = kk
+    mana = any(kk.units for kk in face.values())
+    bad = [kk for kk in face.values() if kk.status in ("partial", "blank") and any(x.startswith("unmodeled") for x in kk.notes)]
+    notes = list(dict.fromkeys(x for kk in face.values() for x in kk.notes))
+    for n, kk in cards.items():
+        for j in range(n + 1, top + 1): kk.levels[j + 1] = (cost[0], cost[1], cards[j], [])
+        if n < top:
+            kk.acts.append({"tap": False, "gen": cost[0], "pips": cost[1], "sac": False, "rm": None, "fx": [("level", n + 2)], "life": 0,
+                            "combat": False, "sorcery": True, "fodder": None})
+        if mana: kk.cat = "ramp"
+        kk.status, kk.notes = ("partial" if bad else "modeled"), notes
+    return cards[0]
+
 def compile_card(c, anyc):
     faces = c.get("card_faces") or []
     face = dict(faces[0]) if faces and c.get("layout") != "normal" else c
@@ -2344,6 +2396,9 @@ def compile_card(c, anyc):
     text = chosen_text(text)
     if "Class" in k.subtypes and "_class_level" not in c and re.search(r"(?m)^(?:\{[^}]+\})+: Level \d+$", text):
         return compile_class(c, anyc, text)
+    if "_class_level" not in c and re.search(r"(?m)^LEVEL \d+", text):
+        kk = compile_leveler(c, anyc, text)
+        if kk: return kk
     k.raw = c
     k.life_per_mv = bool(re.search(r"lose life equal to (?:its|that card's) mana value", text.lower()))
     read_life_costs(k, text.lower())
@@ -3239,7 +3294,16 @@ class Game:
                 return True
         return False
 
-    def resolve(self, k, zone, paid, x=0):
+    def cmdr_out(self):
+        return any(p.k in self.sim.commanders for p in self.perms)
+
+    def spell_fx(self, k, ritual=False):
+        """What instant or sorcery k does now. 'Choose one; both if you control a commander' (Jeska's Will) is one mode
+        without a commander out: the mana when it's cast as a ritual, else the best mode."""
+        if not k.cmd_modes or self.cmdr_out(): return k.spell
+        return k.rit_mode if ritual else k.cmd_modes[0]
+
+    def resolve(self, k, zone, paid, x=0, ritual=False):
         if zone == "gy":
             self.gy.remove(k); self.recurred(k.name + " (" + k.gycast["kw"] + ")")
             if k.gycast["kw"] == "unearth":
@@ -3259,7 +3323,7 @@ class Game:
             finally: self.casting = None; self.kicked = 0
         else:
             self.casting = k
-            try: self.do(k.spell, k, None, x)
+            try: self.do(self.spell_fx(k, ritual), k, None, x)
             finally: self.casting = None; self.kicked = 0
             if zone == "gy" and k.gycast["exile_after"]: self.exile.append(k)
             elif getattr(self, "shuffle_self", False): self.shuffle_self = False; self.lib.append(k); self.rng.shuffle(self.lib)
@@ -3418,9 +3482,21 @@ class Game:
         g.play_land(land); g.build_pool(); g.cast_loop(activate=False)
         return (len(g.cmd_first) - len(self.cmd_first), len(g.first) - len(self.first), g.spent - self.spent)
 
+    def level_for_mana(self):
+        """Level up a creature whose next level taps for at least what the level costs, when it can tap now (Joraga
+        Treespeaker from its second turn): the mana comes straight back, so it goes before the turn's spells."""
+        for p in self.perms:
+            nx = p.k.levels.get(p.k.level + 1) if p.k.leveler else None
+            if not nx or not self.usable(p) or len(nx[2].units) - len(p.k.units) < nx[0] + len(nx[1]): continue
+            if any(u[4] is p for u in self.pool) or not self.pay(None, nx[0], nx[1]): continue
+            p.k = nx[2]; self._st = None; self.add_units(p); self.note(f"    {p.k.name} levels up")
+            return True
+        return False
+
     def cast_loop(self, activate=True):
         sim = self.sim
         while True:
+            if self.level_for_mana(): continue
             if self.drops > 0 and any(c.is_land for c in self.hand):
                 self.play_land(self.choose_land() if not self.dry else next(c for c in self.hand if c.is_land))
                 continue
@@ -3429,6 +3505,7 @@ class Game:
             cands = []
             for k in dict.fromkeys(self.hand):
                 if k.is_land or k.ritual or (k.hold and not sim.cast_hold) or (k.alpha and not self.alpha_ok(k)): continue
+                if k.rit_mode and self.cmd and not self.cmdr_out(): continue      # Jeska's Will: kept as the ritual for the commander
                 cands.append((sim.prio(k, "hand"), k, "hand"))
             for k in self.cmd: cands.append((sim.prio(k, "cmd"), k, "cmd"))     # commanders are never held for an alpha
             for k in dict.fromkeys(self.gy):
@@ -3466,17 +3543,18 @@ class Game:
                    and self.can_attack(p) for p in self.perms for t in p.k.trig)
 
     def try_ritual(self, cands):
-        for r in dict.fromkeys(c for c in self.hand if c.ritual):
+        for r in dict.fromkeys(c for c in self.hand if c.ritual or c.rit_mode):
             for gen, pips in self.options(r, "hand"):
                 sel = solve(self.cands(r), pips, gen)
                 if sel is None: continue
                 trial = [u[:] for u in self.pool]
                 for i in sel: trial[i][5] = True
-                for e in r.spell: trial += [[u, NOC, None, False, None, False] for u in e[1] * (max(0, self.val(e[2], None, 0)) if e[0] == "mana_n" else 1)]
+                for e in (self.spell_fx(r, True) if r.rit_mode else r.spell):
+                    if e[0] in ("mana", "mana_n"): trial += [[u, NOC, None, False, None, False] for u in e[1] * (max(0, self.val(e[2], None, 0)) if e[0] == "mana_n" else 1)]
                 if any(solve(self.cands(k, trial), p_, g_) is not None
                        for _, k, z in cands for g_, p_ in self.options(k, z)):
                     for i in sel: self.use_unit(i)
-                    self.resolve(r, "hand", gen + len(pips))
+                    self.resolve(r, "hand", gen + len(pips), ritual=True)
                     return True
         return False
 
@@ -3505,7 +3583,8 @@ class Game:
             pairs = [(p, ab) for p in list(self.perms) + list(self.lands) for ab in self.acts_of(p)
                      if not ab.get("combat") and not (instant and ab.get("sorcery"))              # combat: combat_acts
                      and not (self.opp_turn and ab.get("your_turn"))]                             # 'activate only during your turn' 
-            pairs.sort(key=lambda t: not (not t[1].get("fodder") and any(e[0] in ("token", "treasure") for e in t[1]["fx"])))
+            pairs.sort(key=lambda t: (t[0].k.leveler and t[1]["fx"][0][0] == "level",             # level up with what's left over
+                                      not (not t[1].get("fodder") and any(e[0] in ("token", "treasure") for e in t[1]["fx"]))))
             for p, ab in pairs:                            # fodder makers (Nuka-Cola's Food) before what eats fodder
                 key = (id(p), id(ab))
                 while used[key] < (1 if (ab["tap"] or ab["sac"]) else 3) and self.try_act(p, ab, instant, reserve, prolif_useful):
@@ -3544,7 +3623,7 @@ class Game:
         old = bool(kinds & self.CARD_FLOW) or ("ctr" in kinds and "draw" in kinds) or ("prolif" in kinds and prolif_useful) \
             or any(e[0] == "recur" and any(self.sim.tmatch(e[1], c) for c in self.gy) for e in fx)
         if instant: ok = face or life
-        elif "level" in kinds: ok = True                      # a Class levels up whenever the mana is there (sorcery speed)
+        elif "level" in kinds: ok = any(e[0] == "level" and e[1] == p.k.level + 1 for e in fx)                      # a Class levels up whenever the mana is there (sorcery speed)
         else: ok = old or face or life or "token" in kinds or ("copy_token" in kinds and self.copy_worth(fx, p)) \
             or ("kill_perm" in kinds and any(self.live(s_) and s_["on"] and PERSIST[s_["kind"]] in e[1] for e in flat(fx) if e[0] == "kill_perm"
                                                for s_ in self.stax)) or ("kill_blk" in kinds and not ab["sac"] and self.blk_target_exists(fx)) \
@@ -3836,6 +3915,7 @@ class Game:
         if key == "creatures": return sum(self.is_creature(q) for q in self.perms)
         if key == "artifacts": return sum("Artifact" in q.k.types for q in self.perms + self.lands)      # artifact lands too
         if key == "enchantments": return sum("Enchantment" in q.k.types for q in self.perms + self.lands)
+        if key == "enchantments_o": return sum("Enchantment" in q.k.types for q in self.perms + self.lands if q is not p)
         if key == "opp_hand": return OPP_HAND
         if key == "power": return max((q.k.power + (q.ctr or {}).get("+1/+1", 0) for q in self.perms if "Creature" in q.k.types
                                        and not (len(v) > 1 and v[1] in q.k.subtypes)), default=0)     # ('power', 'Human'): non-Human
@@ -4574,6 +4654,7 @@ class Game:
         if (filt.get("colors") and not (filt["colors"] & set(obj.k.colors))) or (filt.get("legendary") and not obj.k.legendary): return False
         if any(q_ in filt for q_ in PERM_QUALS):             # the qualifiers perm_filt reads (Welcoming Vampire, Windreader Sphinx)
             if filt.get("pow_max") is not None and (self.stats(obj)[0] if self.is_creature(obj) else obj.k.power) > filt["pow_max"]: return False
+            if filt.get("pumped") and not (self.is_creature(obj) and self.stats(obj)[0] > self.base_pt(obj)[0]): return False
             if filt.get("kw") and filt["kw"] not in self.stats(obj)[2] and filt["kw"] not in obj.k.kwn: return False
             if filt.get("ctr") and not (obj.ctr and any(v > 0 for kk, v in obj.ctr.items() if filt["ctr"] == "any" or kk == filt["ctr"])): return False
             if filt.get("nonsub") and filt["nonsub"] in subs: return False
@@ -4721,16 +4802,22 @@ class Game:
         if f.get("commander") and p.k not in self.sim.commanders: return False
         return spell_ok(p.k, f)
 
-    def stats(self, p):
-        """(power, toughness, keywords) of creature p right now: printed or counted base, +1/+1 and -1/-1 counters,
-        anthems, Equipment/Auras on it, and until-end-of-turn pumps."""
+    def base_pt(self, p):
+        """(base power, base toughness): printed or counted, or what a base P/T setter (layer 7b) makes it."""
         k = p.k
         pw, tg = k.power, k.tough
         if k.dyn_pt:
             v = max(0, self.val(k.dyn_pt[1], p, 0) or 0); pw = v
             if k.dyn_pt[0] == "both": tg = v
-        for src, bp, bt, other in self.st.base_pt:       # base P/T setters (layer 7b) replace the printed/counted base
+        for src, bp, bt, other in self.st.base_pt:
             if not (other and src is p): pw, tg = bp, bt
+        return pw, tg
+
+    def stats(self, p):
+        """(power, toughness, keywords) of creature p right now: printed or counted base, +1/+1 and -1/-1 counters,
+        anthems, Equipment/Auras on it, and until-end-of-turn pumps."""
+        k = p.k
+        pw, tg = self.base_pt(p)
         if p.ctr:
             d = p.ctr.get("+1/+1", 0) - p.ctr.get("-1/-1", 0); pw += d; tg += d
         kws = set(k.kw)
@@ -6089,7 +6176,7 @@ def print_report(label, sm, meta, groups, show_header=True):
     T = meta["turns"]
     if show_header:
         print(f"=== GOLDFISH: {meta['commander']} | {meta['n']} cards | {meta['trials']} games x {T} turns | "
-              f"{'on the draw' if meta['draw'] else 'on the play'} | seed {meta['seed']} ===")
+              f"{'drawing on turn 1' if meta['draw'] else 'on the play, no turn 1 draw'} | seed {meta['seed']} ===")
         print(f"model: {meta['model']}  (--explain for the per-card list)")
         print(f"mulligans: {pct(sm['mulligan_rate']).strip()} of games mulligan; kept size "
               + ", ".join(f"{k}: {pct(v).strip()}" for k, v in sm["kept_hand_size"].items())
@@ -6406,7 +6493,7 @@ def main():
     ap = argparse.ArgumentParser(description="Monte Carlo goldfish simulator (see module docstring)")
     ap.add_argument("deck")
     ap.add_argument("--turns", type=int, default=8); ap.add_argument("--trials", type=int, default=2000)
-    ap.add_argument("--draw", action="store_true"); ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--play", action="store_true"); ap.add_argument("--draw", action="store_true"); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--track", action="append", default=[]); ap.add_argument("--variant", action="append", default=[])
     ap.add_argument("--kill-commander", type=int, default=0); ap.add_argument("--order", default=ORDER_DEFAULT)
     ap.add_argument("--disruption", default="auto"); ap.add_argument("--disruption-trace", default="")
@@ -6419,6 +6506,7 @@ def main():
                     help="read cards that have a GEF translation in data/gef/ through it (scripts/gef_compile.py); "
                          "precedence: override > GEF > parser")
     args = ap.parse_args()
+    args.draw = args.draw or not args.play              # everyone draws on turn 1 in multiplayer (CR 103.8c)
     if not os.path.exists(args.deck): sys.exit(f"deck file not found: {args.deck}")
     if args.trials < 1: sys.exit("--trials must be at least 1")
     if args.turns < 1: sys.exit("--turns must be at least 1")

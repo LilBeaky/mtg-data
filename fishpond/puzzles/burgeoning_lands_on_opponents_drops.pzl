@@ -1,0 +1,17 @@
+# title: Burgeoning: the AI puts a land in when an opponent plays one
+# card: Burgeoning
+# turns: 2
+# sim: hybrid
+# expect: triggered Burgeoning
+# expect: end Ai\(1\)-P1 .*\[Burgeoning, Forest, Forest, Forest, Forest\]
+p0life=30
+p1life=30
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0battlefield=Burgeoning;Forest
+p0hand=Forest;Forest;Forest
+p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest
+p1hand=Swamp;Swamp
+p1battlefield=Swamp;Swamp
+p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp

@@ -42,8 +42,9 @@ def count_population(decklist_path, commander_override=None):
     N = sum(q for s, q, n in entries if s not in EXCLUDED_FROM_POPULATION)
     return N, commander_names, companion_names
 
-def cards_seen(turn, on_play=True, hand=7):
-    """Cards seen by your draw step on `turn` (7-card hand, London mulligan)."""
+def cards_seen(turn, on_play=False, hand=7):
+    """Cards seen by your draw step on `turn` (7-card hand, London mulligan). Everyone draws on turn 1 in
+    multiplayer (CR 103.8c); on_play=True is the two-player starting player, who skips it (CR 103.8a)."""
     return hand + (turn - 1 if on_play else turn)
 
 # ---------- Exact hypergeometric ----------
@@ -76,7 +77,7 @@ def multivariate_at_least(N, cats, n):
                    for i in range(min_i, min(K_i, remaining_n) + 1))
     return rec(0, n, 1) / total
 
-def turn_curve(N, K, min_k, turns, on_play=True, hand=7):
+def turn_curve(N, K, min_k, turns, on_play=False, hand=7):
     """Standard Commander convention: 7-card hand, London mulligan (bottoming
     doesn't change draw odds for cards kept)."""
     return {t: hyper_at_least(N, K, cards_seen(t, on_play, hand), min_k) for t in turns}
@@ -393,7 +394,7 @@ def _more_needed(N, sources, pips, mv, n, target, max_swaps=8):
         if best is None or lo < best[0]: best = (lo, col)
     return best
 
-def color_report(decklist_path, commander_override=None, on_play=True, key_names=(), max_rows=10):
+def color_report(decklist_path, commander_override=None, on_play=False, key_names=(), max_rows=10):
     """Castability of every colored card on curve, lands only and with cheap rocks,
     dorks and MDFC land backs. Returns a dict the audit prints."""
     N, srcs, lib, cmdrs, anyc = mana_sources(decklist_path, commander_override)
@@ -485,7 +486,7 @@ def package_odds(N, parts, tutors, n):
         if ok: wt += w
     return nat, wt
 
-def packages_report(decklist_path, commander_override=None, on_play=True, turns=(4, 6), max_combos=8):
+def packages_report(decklist_path, commander_override=None, on_play=False, turns=(4, 6), max_combos=8):
     """Packages from Spellbook combos (up to 3 cards, all in the deck) plus '# package:'
     header lines. A commander piece is always available. Tutor odds are a ceiling:
     tutors are counted as the piece they find, ignoring their mana and the turn spent.

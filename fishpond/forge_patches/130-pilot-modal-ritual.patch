@@ -1,0 +1,125 @@
+diff --git a/forge-ai/src/main/java/forge/ai/TurnPlan.java b/forge-ai/src/main/java/forge/ai/TurnPlan.java
+index 87818b6..eb83d9e 100644
+--- a/forge-ai/src/main/java/forge/ai/TurnPlan.java
++++ b/forge-ai/src/main/java/forge/ai/TurnPlan.java
+@@ -453,6 +453,49 @@ public final class TurnPlan {
+         return out;
+     }
+ 
++    // ---- fishpond patch 130: a modal spell's mana mode is a ritual while the commander waits in the command zone (Jeska's Will,
++    // "choose one; both if you control a commander"). Forge's ritual check never weighed the commander, so the seat exiled three
++    // cards with six lands, Klauth (7) uncast and four cards in an opponent's hand. The plan now counts the mana that mode makes,
++    // and the mode is chosen when the rest of the plan needs it (CharmAi). -Dfishpond.modalRitual=false: as before. ----
++    static final boolean MODAL_RITUAL = !"false".equals(System.getProperty("fishpond.modalRitual"));
++
++    /** The mana mode of a "choose one" spell in hand, aimed at the opponent with the most cards when it targets one, while a
++     *  commander of the seat's waits in the command zone; null otherwise. */
++    static forge.game.spellability.AbilitySub manaMode(final Player ai, final SpellAbility sa) {
++        if (!MODAL_RITUAL || sa == null || sa.getApi() != ApiType.Charm || !sa.isSpell() || !active(ai) || sa.getHostCard().isPermanent()) {
++            return null;
++        }
++        boolean waiting = false;
++        for (final Card c : ai.getCardsIn(ZoneType.Command)) waiting |= c.isCommander() && c.getOwner() == ai;
++        try {
++            if (!waiting || forge.game.ability.AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("CharmNum", "1"), sa) != 1) {
++                return null;
++            }
++            for (final forge.game.spellability.AbilitySub sub : sa.getAdditionalAbilityList("Choices")) {
++                if (sub.getApi() != ApiType.Mana || !"You".equals(sub.getParamOrDefault("Defined", "You"))) continue;
++                sub.setActivatingPlayer(ai);
++                if (!sub.usesTargeting() || forge.ai.ability.CharmAi.targetRichestOpponent(ai, sub)) return sub;
++            }
++        } catch (final RuntimeException e) { /* a mode we can't read */ }
++        return null;
++    }
++
++    /** The plan has this spell for its mana mode: what else it casts needs more than the seat has without it. */
++    public static boolean manaModePlanned(final Player ai, final SpellAbility sa) {
++        if (manaMode(ai, sa) == null || !(ai.getController() instanceof PlayerControllerAi)) {
++            return false;
++        }
++        final Plan p = plan(((PlayerControllerAi) ai.getController()).getAi(), ai);
++        if (p == null) return false;
++        Step me = null;
++        int rest = 0;
++        for (final Step s : p.steps) {
++            if (s.card.getId() == sa.getHostCard().getId()) me = s;
++            else rest += s.cost;
++        }
++        return me != null && me.effCost < me.cost && rest > manaNow(ai) + landDrop(ai) - me.cost;
++    }
++
+     /** What a rock or a ritual in the plan makes back once cast, as units (its colors: Dark Ritual's three black). */
+     static List<Integer> rockUnits(final Player ai, final Step s) {
+         final int back = s.cost - s.effCost;
+@@ -468,7 +511,8 @@ public final class TurnPlan {
+                 } catch (final RuntimeException e) { /* skip */ }
+             }
+         } else {
+-            for (SpellAbility x = s.sa; x != null; x = x.getSubAbility()) {
++            final SpellAbility mode = manaMode(ai, s.sa);   // patch 130
++            for (SpellAbility x = mode != null ? mode : s.sa; x != null; x = x.getSubAbility()) {
+                 if (x.getApi() != ApiType.Mana) continue;
+                 for (final String t : x.getParamOrDefault("Produced", "").split(" ")) {
+                     if (t.equals("Any")) mask |= 31;
+@@ -650,6 +694,9 @@ public final class TurnPlan {
+         if (!active(ai) || sa == null || sa.getHostCard() == null || sa.getHostCard().isPermanent()) {
+             return false;
+         }
++        if (manaModePlanned(ai, sa)) {
++            return forge.ai.ability.CharmAi.chooseManaMode(ai, sa);   // patch 130: Forge's ritual check, run on the chosen mode, declined it
++        }
+         final Plan p = plan(aic, ai);
+         if (p == null || !p.rank.containsKey(sa.getHostCard().getId())) {
+             return false;
+@@ -2058,7 +2105,8 @@ public final class TurnPlan {
+             eff = cost - Math.max(0, made);
+         } else if (!c.isPermanent()) {
+             // a ritual pays back what it makes this turn (Dark Ritual: costs 1, makes 3)
+-            for (SpellAbility x = sa; x != null; x = x.getSubAbility()) {
++            final SpellAbility mode = manaMode(ai, sa);   // patch 130: Jeska's Will's mana
++            for (SpellAbility x = mode != null ? mode : sa; x != null; x = x.getSubAbility()) {
+                 if (x.getApi() == ApiType.Mana) {
+                     try {
+                         final String prod = x.getParamOrDefault("Produced", "");
+diff --git a/forge-ai/src/main/java/forge/ai/ability/CharmAi.java b/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
+index b0f911d..fe2f50a 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
+@@ -129,6 +129,27 @@ public class CharmAi extends SpellAbilityAi {
+         return null;
+     }
+ 
++    /** fishpond patch 130: the turn plan has sa for its mana (Jeska's Will, to cast the waiting commander): choose that mode,
++     *  aimed at the opponent with the most cards in hand, as checkApiLogic stores its choice. False when it can't. */
++    public static boolean chooseManaMode(final Player ai, final SpellAbility sa) {
++        sa.setChosenList(null);
++        sa.setSubAbility(null);
++        for (final AbilitySub sub : CharmEffect.makePossibleOptions(sa)) {
++            if (sub.getApi() != forge.game.ability.ApiType.Mana || !"You".equals(sub.getParamOrDefault("Defined", "You"))) {
++                continue;
++            }
++            sub.setActivatingPlayer(ai);
++            if (sub.usesTargeting() && !targetRichestOpponent(ai, sub)) {
++                continue;
++            }
++            final List<AbilitySub> chosen = Lists.newArrayList(sub);
++            sa.setChosenList(chosen);
++            CharmEffect.chainAbilities(sa, chosen);
++            return true;
++        }
++        return false;
++    }
++
+     private static boolean allWipes(List<AbilitySub> choices) {
+         if (choices.isEmpty()) {
+             return false;
+@@ -266,7 +287,7 @@ public class CharmAi extends SpellAbilityAi {
+ 
+     /** fishpond patch 75: a free mode that targets a player (Jeska's Will counts the target's hand) aims at the opponent with the
+      *  most cards in hand; false when it targets something else. */
+-    static boolean targetRichestOpponent(final Player ai, final AbilitySub sub) {
++    public static boolean targetRichestOpponent(final Player ai, final AbilitySub sub) {
+         if (sub.getTargetRestrictions() == null || !sub.getTargetRestrictions().canTgtPlayer()) {
+             return false;
+         }
