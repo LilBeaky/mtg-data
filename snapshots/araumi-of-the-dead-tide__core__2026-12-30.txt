@@ -1,0 +1,252 @@
+# commander: Araumi of the Dead Tide
+# variant: core
+# url: https://edhrec.com/commanders/araumi-of-the-dead-tide/bracket-2
+# decks: 2158
+# fetched: 2026-12-30
+D'Ghor Bloodletter|4.2|4|378
+The Unicomplex|3.6|0|385
+Ni'Var Science Academy|3.5|0|347
+Voq, Torchbearer|2.6|2|351
+Tecton, Malignant Ruin|1.8|2|282
+Gray Merchant of Asphodel|79.8|67
+Stitcher's Supplier|77.0|72
+Deranged Assistant|74.2|71
+Solemn Simulacrum|74.0|62
+Millikin|67.0|63
+Massacre Wurm|65.2|57
+Plaguecrafter|61.6|58
+Frantic Search|59.5|39
+Floating-Dream Zubera|56.8|56
+Mulldrifter|55.5|52
+Ashen-Skin Zubera|9.9|10
+Impaler Shrike|25.9|26
+Halimar Excavator|6.3|6
+Teardrop Kami|15.8|16
+Sundial of the Infinite|22.0|22
+Convergence of Dominion|31.4|31
+Broodbirth Viper|17.9|18
+Fallaji Archaeologist|33.4|33
+Eyeblight Cullers|5.8|6
+Gorging Vulture|16.6|16
+Undead Butler|54.8|53
+Mire Triton|52.5|50
+Ravenous Chupacabra|49.4|42
+Fleshbag Marauder|45.7|37
+Baleful Strix|44.3|20
+Vindictive Lich|44.3|43
+Vizier of Tumbling Sands|42.0|41
+Junji, the Midnight Sky|41.6|40
+Syr Konrad, the Grim|39.5|26
+Grave Titan|38.8|33
+Sepulchral Primordial|38.7|34
+Demon's Disciple|38.1|37
+Vile Entomber|36.8|34
+Cloud of Faeries|34.8|31
+Peregrine Drake|33.2|31
+Gyruda, Doom of Depths|31.8|28
+Archaeomancer|31.8|29
+Reef Worm|31.1|30
+Accursed Marauder|29.9|22
+Crow of Dark Tidings|29.6|29
+Hedron Crab|29.0|24
+Mirkwood Bats|28.5|24
+Vohar, Vodalian Desecrator|26.7|23
+Archon of Cruelty|26.4|20
+Gnawing Vermin|23.4|23
+Volatile Stormdrake|23.3|21
+Likeness Looter|22.8|16
+Kairi, the Swirling Sky|22.6|21
+Omen Hawker|22.6|21
+Shriekmaw|22.2|21
+Liliana the Repentant|22.1|21|736
+Noxious Gearhulk|22.0|19
+Dusk Mangler|21.1|20
+Body Double|20.9|19
+Wonder|20.7|14
+Dark Matter Manipulator|20.6|19|544
+Aven Heartstabber|20.1|19
+Diluvian Primordial|19.9|17
+Merfolk Looter|19.7|19
+Agent of Treachery|19.4|16
+Abhorrent Overlord|19.0|18
+Stinkweed Imp|18.0|17
+Dreadhound|17.3|16
+Rottenmouth Viper|16.5|16
+Champion of Wits|15.9|15
+Emry, Lurker of the Loch|15.4|11
+Zulaport Cutthroat|15.0|12
+Dreadwing Scavenger|14.0|13
+Kokusho, the Evening Star|14.0|13
+Wurmcoil Engine|13.9|13
+Negate|38.4|6
+Counterspell|37.5|-19
+Fact or Fiction|37.2|28
+Thought Scour|29.7|23
+Otherworldly Gaze|26.5|21
+Forbidden Alchemy|26.4|25
+Songs of the Damned|21.3|20
+Arcane Denial|21.0|-6
+Overwhelming Remorse|18.6|18
+An Offer You Can't Refuse|18.6|-15
+Thirst for Discovery|15.2|14
+Dark Ritual|14.0|-24
+Withering Torment|13.8|-2
+Theorix Charm|13.6|10|567
+Ancient Excavation|12.8|12
+Reality Shift|11.9|-2
+Village Rites|11.8|5
+Fell the Profane|11.0|-5
+Drown in the Loch|10.9|-7
+Malakir Rebirth|10.5|0
+Corpse Churn|10.5|10
+Consider|10.1|-3
+Thirst for Knowledge|9.8|8
+You Find the Villains' Lair|9.5|9
+Sink into Stupor|9.4|-7
+Shore Up|9.1|8
+Resculpt|8.9|3
+Wake the Dead|8.8|8
+Thirst for Identity|8.7|8|1224
+Price of Fame|8.6|4
+Discontinuity|8.4|8
+Hostile Negotiations|7.4|7
+Infernal Grasp|7.3|-9
+Deadly Dispute|6.6|-1
+Saw in Half|6.5|3
+Winds of Rebuke|6.5|6
+Waterlogged Teachings|6.4|-5
+Pongify|6.4|-9
+Bitter Triumph|6.2|1
+Mystic Reflection|6.2|5
+Mana Sculpt|5.9|4|992
+Tainted Indulgence|5.7|4
+Thirst for Meaning|5.3|5
+Swan Song|5.3|-15
+Dread Return|54.4|48
+Victimize|50.3|35
+Feed the Swarm|41.9|7
+Buried Alive|38.1|29
+Windfall|25.5|12
+Singularity Rupture|24.9|12|1665
+Living Death|20.5|15
+Reanimate|17.7|-9
+Glimpse the Unthinkable|16.5|11
+Careful Study|13.8|12
+Strategic Planning|13.4|12
+Toxic Deluge|12.6|-13
+Terror Tide|12.6|11
+Notion Rain|11.4|9
+Persist|10.4|7
+Unearth|10.2|7
+Unmarked Grave|9.8|7
+Deep Analysis|9.2|6
+Breach the Multiverse|8.7|0
+Incarnation Technique|8.2|7
+Stitch Together|8.1|5
+Diresight|7.4|6
+Winternight Stories|6.9|6|1976
+Ransack the Lab|6.1|6
+Whispering Madness|6.0|3
+Lively Dirge|5.8|4
+Bone Shards|5.3|4
+Swiftfoot Boots|42.5|18
+Perpetual Timepiece|39.7|38
+Lightning Greaves|39.2|12
+Wayfarer's Bauble|27.8|15
+Altar of Dementia|24.3|20
+Embalmer's Tools|18.6|18
+Panharmonicon|16.9|13
+Mesmeric Orb|13.4|8
+Thousand-Year Elixir|10.0|9
+Ashnod's Altar|9.9|3
+The Everflowing Well|8.1|6
+Matzalantli, the Great Door|7.5|5
+Skullclamp|7.4|-2
+Codex Shredder|7.3|5
+Ripples of Undeath|31.3|27
+Teferi's Veil|30.6|30
+Cemetery Tampering|26.5|25
+Chronic Flooding|20.7|20
+Stillness in Motion|18.7|18|1943
+Animate Dead|9.6|-2
+Out of the Tombs|6.9|6
+Scion of Halaster|6.3|6
+Court of Cunning|5.9|0
+Black Market|5.2|1
+Invasion of Amonkhet|7.7|6
+Ashiok, Dream Render|15.7|10
+Bojuka Bog|33.7|-5
+Nephalia Drownyard|31.0|23
+Dakmor Salvage|22.8|22
+Cephalid Coliseum|16.9|11
+Lonely Sandbar|16.8|15
+Barren Moor|16.6|14
+Spymaster's Vault|13.3|10
+Drownyard Temple|11.3|9
+Takenuma, Abandoned Mire|11.3|-1
+Geier Reach Sanitarium|11.2|8
+Mystic Sanctuary|10.5|-6
+Sunken Palace|9.5|9
+Restless Reef|8.8|3
+Minamo, School at Water's Edge|7.9|4
+Reliquary Tower|7.6|-27
+Temple of the False God|6.3|-2
+Otawara, Soaring City|6.3|-12
+Buried Ruin|6.1|3
+Phyrexian Tower|5.7|-1
+Ipnu Rivulet|5.3|5
+Arcane Signet|75.4|-8
+Sol Ring|69.2|-18
+Dimir Signet|60.0|2
+Talisman of Dominance|48.7|-10
+Mind Stone|35.3|8
+Fellwar Stone|25.0|-6
+Charcoal Diamond|15.5|8
+Sky Diamond|14.4|7
+Patriar's Seal|14.0|13
+Commander's Sphere|12.9|-2
+Thought Vessel|9.7|-21
+Everflowing Chalice|5.4|0
+Command Tower|83.9|-3
+Sunken Hollow|61.7|-4
+Dimir Aqueduct|47.5|12
+Drowned Catacomb|46.2|-11
+Darkwater Catacombs|45.9|7
+Choked Estuary|43.8|-3
+Evolving Wilds|42.7|27
+Tainted Isle|40.8|-3
+Terramorphic Expanse|36.1|25
+Underground River|35.6|-7
+Temple of Deceit|30.4|-3
+Exotic Orchard|28.8|-4
+Shipwreck Marsh|27.6|-15
+Myriad Landscape|27.3|9
+Ash Barrens|25.5|21
+Watery Grave|25.4|-25
+Port of Karfell|20.0|15
+Fetid Pools|20.0|4
+Morphic Pool|17.8|-19
+Dismal Backwater|16.3|1
+Undercity Sewers|14.8|-7
+Clearwater Pathway|14.8|-10
+Polluted Delta|14.6|-18
+Fabled Passage|13.4|4
+Sunken Ruins|13.4|-5
+Gloomlake Verge|12.0|-13
+Obscura Storefront|11.5|10
+River of Tears|10.9|2
+Boggart Trawler|10.1|4
+Maestros Theater|10.1|9
+Turbulent Wetlands|10.1|1|536
+Glasspool Mimic|8.6|2
+Path of Ancestry|7.9|-18
+Darkslick Shores|7.5|-7
+Ice Tunnel|7.3|3
+Contaminated Aquifer|7.2|2
+Dimir Guildgate|6.8|1
+Conduit Pylons|5.3|4
+Submerged Boneyard|5.2|1
+Escape Tunnel|5.2|4
+Hydroelectric Specimen|5.1|-3
+Hidden Lair|5.1|-3|848
+Jwar Isle Refuge|5.0|0
