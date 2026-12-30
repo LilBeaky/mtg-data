@@ -127,8 +127,9 @@ jobs:
             echo "::warning::Spellbook download failed; keeping existing combo data."
             exit 0
           fi
-          if ! python3 scripts/trim.py spellbook /tmp/variants.json.gz /tmp/spellbook_combos.json.gz; then
-            echo "::warning::Spellbook trim failed; keeping existing combo data."
+          if ! python3 scripts/trim.py spellbook /tmp/variants.json.gz /tmp/spellbook_combos.json.gz > /tmp/spellbook_trim.txt 2>&1; then
+            cat /tmp/spellbook_trim.txt
+            echo "::warning::Spellbook trim failed; keeping existing combo data. $(tail -n 1 /tmp/spellbook_trim.txt)"
             exit 0
           fi
           n=$(python3 -c "import gzip,json; print(len(json.load(gzip.open('/tmp/spellbook_combos.json.gz','rt'))['variants']))")

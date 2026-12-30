@@ -350,6 +350,14 @@ def spellbook_main(argv):
         if max_cards is not None and len(t.get("cards", [])) > max_cards:
             skipped["too_many_cards"] += 1; continue
         kept.append(t)
+    tagged = sum(1 for t in kept if t.get("bracket"))
+    if kept and tagged < len(kept) / 2 and "--allow-untagged" not in argv:
+        # 2026-12-30: an export came without readable bracket tags and wiped every combo's bracket. Keep the old file and
+        # say what the export holds now, so spellbook_trim can be taught the new field.
+        seen = {k: v[k] for k in v if "racket" in k.lower() or "tag" in k.lower()}
+        print(f"only {tagged:,} of {len(kept):,} combos have a bracket tag; not writing {dst}. "
+              f"Bracket-like fields: {json.dumps(seen, default=str)[:300] or 'none'}; all fields: {', '.join(sorted(v))[:600]}")
+        sys.exit(1)
     out = {"timestamp": ts,
            "source": "Commander Spellbook — https://commanderspellbook.com",
            "variants": kept}
