@@ -8,7 +8,7 @@ Commander
 
 Deck
 1 Academy Ruins
-1 Accursed Marauder
+1 Fleshbag Marauder
 1 Agent of Treachery
 1 Arcane Signet
 1 Archaeomancer
@@ -84,7 +84,7 @@ Deck
 1 Toxic Deluge
 1 Traumatize
 1 Treno, Dark City
-1 Undercity Dire Rat
+1 Feed the Swarm
 1 Underground River
 1 Vile Entomber
 1 Vindictive Lich
