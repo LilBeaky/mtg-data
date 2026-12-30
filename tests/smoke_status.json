@@ -1,8 +1,5 @@
 {
- "status": "fail",
- "since": "2026-12-30T18:10:49Z",
- "failures": [
-  "combos by bracket: missing: 'Ruthless\u2192B4'",
-  "near combos: missing: 'completes a 2-card combo \u26a0 above target B3' (data-dependent)"
- ]
+ "status": "pass",
+ "since": "2026-12-30T22:21:35Z",
+ "failures": []
 }
