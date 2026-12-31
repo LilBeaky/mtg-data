@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-30",
- "since": "2026-08-02",
+ "checked": "2026-12-31",
+ "since": "2026-08-03",
  "note": "First printings (paper) per set, card -> date first seen. Written by scripts/setreview.py check in the daily refresh; reviews are recorded in decks/set_reviews.txt.",
  "sets": {
   "hob": {
